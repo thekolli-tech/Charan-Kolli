@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X, Download, Film } from "lucide-react";
 import { PERSONAL_BRAND } from "@/data/portfolio";
 import MagneticButton from "./MagneticButton";
 
@@ -16,7 +16,11 @@ const NAV_LINKS = [
   { id: "contact", label: "CONTACT", href: "/#contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  onSwitchToPresentation,
+}: {
+  onSwitchToPresentation?: () => void;
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
 
@@ -82,6 +86,16 @@ export default function Navbar() {
             );
           })}
 
+          {onSwitchToPresentation && (
+            <button
+              type="button"
+              onClick={onSwitchToPresentation}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 font-mono-label text-[10px] font-bold tracking-wider text-[#d6b88d] uppercase transition-colors hover:border-[#c81e24] hover:text-white"
+            >
+              <Film className="h-3.5 w-3.5" aria-hidden="true" />
+              REEL
+            </button>
+          )}
           <MagneticButton strength={0.18}>
             <a
               href={PERSONAL_BRAND.resumeUrl}
