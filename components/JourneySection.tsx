@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { JOURNEY_STEPS } from "@/data/portfolio";
 import { MOTION_EASE } from "@/lib/motion";
-import { CircleOut, SlideDown } from "./ScrollAnimations";
+import { CurtainWipe, PerspectiveFold } from "./ScrollAnimations";
 
 function BlueprintDiagram({ activeIdx }: { activeIdx: number }) {
   if (activeIdx === 0) {
@@ -70,7 +70,7 @@ export default function JourneySection() {
       className="border-b border-white/10 bg-[#09090b] py-20 text-[#f6f4ef] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SlideDown className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <CurtainWipe className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
               CHAPTER II · THE ARC
@@ -83,17 +83,21 @@ export default function JourneySection() {
             Select a chapter to inspect the architectural evolution from code to
             entrepreneurial execution.
           </p>
-        </SlideDown>
+        </CurtainWipe>
 
         <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
-          {/* Left: Interactive Chapter Timeline */}
+          {/* Left: Interactive Chapter Timeline with Left-Slide Entrance */}
           <div className="space-y-3 lg:col-span-6">
             {JOURNEY_STEPS.map((step, idx) => {
               const isSelected = idx === activeIdx;
               return (
-                <button
+                <motion.button
                   key={step.phase}
                   type="button"
+                  initial={prefersReduced ? false : { opacity: 0, x: -36 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: MOTION_EASE.precision }}
                   onClick={() => setActiveIdx(idx)}
                   onMouseEnter={() => setActiveIdx(idx)}
                   className={`flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-all duration-300 ${
@@ -127,13 +131,13 @@ export default function JourneySection() {
                       {step.focus}
                     </p>
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>
 
-          {/* Right: Live Architectural Blueprint Stage with CircleOut */}
-          <CircleOut className="lg:col-span-6">
+          {/* Right: Live Architectural Blueprint Stage with 3D PerspectiveFold */}
+          <PerspectiveFold className="lg:col-span-6">
             <div className="flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-[#111114] p-7 shadow-2xl sm:p-8">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="font-mono-label text-[10px] font-bold tracking-[0.2em] text-[#c81e24] uppercase">
@@ -168,7 +172,7 @@ export default function JourneySection() {
                 </p>
               </div>
             </div>
-          </CircleOut>
+          </PerspectiveFold>
         </div>
       </div>
     </section>

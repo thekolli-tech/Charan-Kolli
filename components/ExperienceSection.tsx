@@ -3,7 +3,8 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { EXPERIENCE_ITEMS } from "@/data/portfolio";
-import { SlideDown } from "./ScrollAnimations";
+import { MOTION_EASE } from "@/lib/motion";
+import { SkewRise } from "./ScrollAnimations";
 
 export default function ExperienceSection() {
   const prefersReduced = useReducedMotion();
@@ -14,7 +15,7 @@ export default function ExperienceSection() {
       className="border-b border-[#e4e0d8] bg-[#f6f4ef] py-20 text-[#111111] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SlideDown className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <SkewRise className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
               CHAPTER V · EXECUTION RECORD
@@ -27,21 +28,20 @@ export default function ExperienceSection() {
             Applied ownership across SaaS engineering, digital marketing, and
             independent web product launches.
           </p>
-        </SlideDown>
+        </SkewRise>
 
         {/* Structured Precision Timeline */}
         <div className="relative mt-12 space-y-6 border-l-2 border-[#e4e0d8] pl-6 sm:pl-8">
           {EXPERIENCE_ITEMS.map((item, idx) => (
             <motion.article
               key={item.role + item.organization}
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.88, y: 28 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              initial={prefersReduced ? false : { opacity: 0, x: 48 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{
-                type: "spring",
-                stiffness: 240,
-                damping: 20,
+                duration: 0.5,
                 delay: idx * 0.08,
+                ease: MOTION_EASE.precision,
               }}
               className="relative rounded-3xl border border-[#e4e0d8] bg-white p-6 shadow-2xs transition-all hover:border-[#c81e24]/40 sm:p-8"
             >

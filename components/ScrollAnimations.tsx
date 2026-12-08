@@ -16,7 +16,7 @@ interface AnimProps {
 }
 
 /**
- * POP UP: Spring-driven scale + upward pop as element enters view on scroll.
+ * POP UP: Spring-driven scale + upward pop (About Story Beats & Hero CTAs).
  */
 export function PopUp({ children, delay = 0, className = "" }: AnimProps) {
   const prefersReduced = useReducedMotion();
@@ -40,14 +40,14 @@ export function PopUp({ children, delay = 0, className = "" }: AnimProps) {
 }
 
 /**
- * SLIDE DOWN: Deliberate downward curtain/header entrance on scroll.
+ * SLIDE DOWN: Downward curtain entrance (About & Hero headers).
  */
 export function SlideDown({ children, delay = 0, className = "" }: AnimProps) {
   const prefersReduced = useReducedMotion();
 
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: -40 }}
+      initial={prefersReduced ? false : { opacity: 0, y: -44 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{
@@ -63,7 +63,7 @@ export function SlideDown({ children, delay = 0, className = "" }: AnimProps) {
 }
 
 /**
- * CIRCLE OUT: Radial iris reveal expanding from center as you scroll in.
+ * CIRCLE OUT: Radial iris reveal expanding from center (Hero Orbit).
  */
 export function CircleOut({ children, delay = 0, className = "" }: AnimProps) {
   const prefersReduced = useReducedMotion();
@@ -90,8 +90,7 @@ export function CircleOut({ children, delay = 0, className = "" }: AnimProps) {
 }
 
 /**
- * SCROLL CIRCLE STAGE: Scrubbed directly by scroll position so the circle-out
- * expands continuously as the user scrolls.
+ * SCROLL CIRCLE STAGE: Continuous scroll-scrubbed circle-out (Projects screenshots).
  */
 export function ScrollCircleStage({
   children,
@@ -124,5 +123,115 @@ export function ScrollCircleStage({
         {children}
       </motion.div>
     </div>
+  );
+}
+
+/**
+ * CURTAIN WIPE: Horizontal left-to-right wipe reveal (Journey section).
+ */
+export function CurtainWipe({ children, delay = 0, className = "" }: AnimProps) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={
+        prefersReduced
+          ? false
+          : { clipPath: "inset(0 100% 0 0)", opacity: 0.2 }
+      }
+      whileInView={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{
+        duration: 0.75,
+        delay,
+        ease: MOTION_EASE.ambition,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * PERSPECTIVE FOLD: 3D rotateY entrance (Journey Blueprint stage).
+ */
+export function PerspectiveFold({ children, delay = 0, className = "" }: AnimProps) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <div style={{ perspective: 1000 }} className={className}>
+      <motion.div
+        initial={
+          prefersReduced
+            ? false
+            : { opacity: 0, rotateY: -12, scale: 0.94 }
+        }
+        whileInView={{ opacity: 1, rotateY: 0, scale: 1 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{
+          duration: 0.65,
+          delay,
+          ease: MOTION_EASE.builder,
+        }}
+        className="h-full"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * SKEW RISE: Editorial angled skew-to-level rise (Experience section).
+ */
+export function SkewRise({ children, delay = 0, className = "" }: AnimProps) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={
+        prefersReduced
+          ? false
+          : { opacity: 0, y: 38, skewY: 2.5 }
+      }
+      whileInView={{ opacity: 1, y: 0, skewY: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{
+        duration: 0.6,
+        delay,
+        ease: MOTION_EASE.precision,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * VERTICAL IRIS: Center-out vertical shutter expand (Contact Epilogue).
+ */
+export function VerticalIris({ children, delay = 0, className = "" }: AnimProps) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={
+        prefersReduced
+          ? false
+          : { clipPath: "inset(28% 0% 28% 0% round 24px)", opacity: 0.25 }
+      }
+      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 24px)", opacity: 1 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{
+        duration: 0.75,
+        delay,
+        ease: MOTION_EASE.ambition,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 }

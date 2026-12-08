@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Code2, Sparkles, TrendingUp, Briefcase } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/portfolio";
 import { MOTION_EASE } from "@/lib/motion";
-import { CircleOut, SlideDown } from "./ScrollAnimations";
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   software: <Code2 className="h-5 w-5 text-[#c81e24]" aria-hidden="true" />,
@@ -38,7 +37,13 @@ export default function SkillsSection() {
       className="border-b border-[#e4e0d8] bg-[#f6f4ef] py-20 text-[#111111] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SlideDown className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5, ease: MOTION_EASE.precision }}
+          className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+        >
           <div>
             <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
               CHAPTER III · THE ARSENAL
@@ -51,7 +56,7 @@ export default function SkillsSection() {
             Interactive capability matrix—select a discipline to inspect its
             applied architecture.
           </p>
-        </SlideDown>
+        </motion.div>
 
         {/* Interactive Technical Visualization */}
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
@@ -64,14 +69,17 @@ export default function SkillsSection() {
                   type="button"
                   onClick={() => setSelectedId(category.id)}
                   onMouseEnter={() => setSelectedId(category.id)}
-                  initial={prefersReduced ? false : { opacity: 0, scale: 0.86, y: 28 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  initial={
+                    prefersReduced
+                      ? false
+                      : { opacity: 0, scale: 0.82, rotate: idx % 2 === 0 ? -2.5 : 2.5 }
+                  }
+                  whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{
-                    type: "spring",
-                    stiffness: 250,
-                    damping: 20,
-                    delay: idx * 0.06,
+                    duration: 0.5,
+                    delay: idx * 0.07,
+                    ease: MOTION_EASE.builder,
                   }}
                   className={`rounded-3xl border p-6 text-left transition-all duration-300 ${
                     isSelected
@@ -123,8 +131,14 @@ export default function SkillsSection() {
             })}
           </div>
 
-          {/* Live Discipline Inspector Panel with CircleOut */}
-          <CircleOut className="lg:col-span-4">
+          {/* Live Discipline Inspector Panel with Upward Slide */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 52 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.55, ease: MOTION_EASE.ambition }}
+            className="lg:col-span-4"
+          >
             <div className="sticky top-24 flex h-full flex-col justify-between rounded-3xl border border-[#111111]/15 bg-[#09090b] p-7 text-[#f6f4ef] shadow-xl">
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -165,7 +179,7 @@ export default function SkillsSection() {
                 APPLIED IN PRODUCTION VENTURES
               </p>
             </div>
-          </CircleOut>
+          </motion.div>
         </div>
       </div>
     </section>
