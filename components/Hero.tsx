@@ -64,7 +64,7 @@ export default function Hero() {
           </SlideDown>
 
           {/* Split Kinetic Name Reveal with Scroll Parallax */}
-          <h1 className="font-display mt-6 text-6xl leading-[0.9] tracking-tight uppercase sm:text-7xl lg:text-[6.5rem]">
+          <h1 className="font-display mt-6 overflow-hidden text-6xl leading-[0.9] tracking-tight uppercase sm:text-7xl lg:text-[6.5rem]">
             <motion.span
               style={prefersReduced ? undefined : { x: firstNameX }}
               initial={prefersReduced ? false : { opacity: 0, y: 28 }}
