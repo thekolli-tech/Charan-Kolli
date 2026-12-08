@@ -7,6 +7,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion
 import { ArrowUpRight, FileText } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
 import MagneticButton from "./MagneticButton";
+import { PopUp, ScrollCircleStage, SlideDown } from "./ScrollAnimations";
 
 function StickyVentureChapter({
   project,
@@ -40,39 +41,41 @@ function StickyVentureChapter({
         style={prefersReduced ? undefined : { scale, opacity }}
         className="grid items-center gap-8 rounded-3xl border border-white/15 bg-[#111114] p-6 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.85)] sm:p-10 lg:grid-cols-12"
       >
-        {/* Browser-Framed Live Screenshot */}
+        {/* Browser-Framed Live Screenshot with Scroll-Played Circle-Out */}
         <div className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
-          <Link
-            href={`/projects/${project.slug}`}
-            className="group block overflow-hidden rounded-2xl border border-white/15 bg-[#09090b] shadow-2xl"
-          >
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#18181b] px-4 py-2.5">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#c81e24]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-                <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+          <ScrollCircleStage>
+            <Link
+              href={`/projects/${project.slug}`}
+              className="group block overflow-hidden rounded-2xl border border-white/15 bg-[#09090b] shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 bg-[#18181b] px-4 py-2.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#c81e24]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+                </div>
+                <span className="font-mono-label text-[11px] text-zinc-400">
+                  {project.displayUrl}
+                </span>
+                <span className="font-mono-label text-[10px] font-bold text-[#d6b88d]">
+                  {project.number} / 0{total}
+                </span>
               </div>
-              <span className="font-mono-label text-[11px] text-zinc-400">
-                {project.displayUrl}
-              </span>
-              <span className="font-mono-label text-[10px] font-bold text-[#d6b88d]">
-                {project.number} / 0{total}
-              </span>
-            </div>
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
-              <Image
-                src={project.screenshot}
-                alt={`${project.name} live website preview`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-            </div>
-          </Link>
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src={project.screenshot}
+                  alt={`${project.name} live website preview`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+            </Link>
+          </ScrollCircleStage>
         </div>
 
-        {/* Story & Verified Contribution */}
-        <div className={`lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
+        {/* Story & Verified Contribution with PopUp */}
+        <PopUp className={`lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
           <div className="flex items-center gap-3">
             <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white p-1">
               <Image
@@ -162,7 +165,7 @@ function StickyVentureChapter({
               </a>
             </MagneticButton>
           </div>
-        </div>
+        </PopUp>
       </motion.article>
     </div>
   );
@@ -175,7 +178,7 @@ export default function ProjectsSection() {
       className="relative overflow-x-clip border-b border-white/10 bg-[#09090b] py-20 text-[#f6f4ef] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-10 sm:flex-row sm:items-end">
+        <SlideDown className="flex flex-col justify-between gap-4 border-b border-white/10 pb-10 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
               CHAPTER IV · SELECTED WORKS
@@ -188,7 +191,7 @@ export default function ProjectsSection() {
             Scroll through four stacked venture chapters—each a real product
             built, positioned, and shipped.
           </p>
-        </div>
+        </SlideDown>
 
         {/* Sticky Stacking Venture Chapters */}
         <div className="mt-14 space-y-14 lg:space-y-24">

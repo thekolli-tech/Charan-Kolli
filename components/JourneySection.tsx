@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { JOURNEY_STEPS } from "@/data/portfolio";
 import { MOTION_EASE } from "@/lib/motion";
+import { CircleOut, SlideDown } from "./ScrollAnimations";
 
 function BlueprintDiagram({ activeIdx }: { activeIdx: number }) {
   if (activeIdx === 0) {
@@ -69,7 +70,7 @@ export default function JourneySection() {
       className="border-b border-white/10 bg-[#09090b] py-20 text-[#f6f4ef] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <SlideDown className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
               CHAPTER II · THE ARC
@@ -82,7 +83,7 @@ export default function JourneySection() {
             Select a chapter to inspect the architectural evolution from code to
             entrepreneurial execution.
           </p>
-        </div>
+        </SlideDown>
 
         <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
           {/* Left: Interactive Chapter Timeline */}
@@ -131,8 +132,8 @@ export default function JourneySection() {
             })}
           </div>
 
-          {/* Right: Live Architectural Blueprint Stage */}
-          <div className="lg:col-span-6">
+          {/* Right: Live Architectural Blueprint Stage with CircleOut */}
+          <CircleOut className="lg:col-span-6">
             <div className="flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-[#111114] p-7 shadow-2xl sm:p-8">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="font-mono-label text-[10px] font-bold tracking-[0.2em] text-[#c81e24] uppercase">
@@ -167,7 +168,7 @@ export default function JourneySection() {
                 </p>
               </div>
             </div>
-          </div>
+          </CircleOut>
         </div>
       </div>
     </section>

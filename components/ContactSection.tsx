@@ -4,8 +4,8 @@ import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle, Download } from "lucide-react";
 import { PERSONAL_BRAND } from "@/data/portfolio";
-import { MOTION_EASE } from "@/lib/motion";
 import MagneticButton from "./MagneticButton";
+import { PopUp, SlideDown } from "./ScrollAnimations";
 
 export default function ContactSection() {
   const prefersReduced = useReducedMotion();
@@ -61,7 +61,7 @@ export default function ContactSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="text-center">
+        <SlideDown className="text-center">
           <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
             EPILOGUE · THE NEXT CHAPTER
           </p>
@@ -71,15 +71,9 @@ export default function ContactSection() {
           <p className="font-editorial mx-auto mt-3 max-w-xl text-xl italic text-[#d6b88d]">
             &ldquo;Every meaningful product starts with a conversation.&rdquo;
           </p>
-        </div>
+        </SlideDown>
 
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55, ease: MOTION_EASE.ambition }}
-          className="mt-12"
-        >
+        <PopUp delay={0.08} className="mt-12">
           <form
             onSubmit={handleSubmit}
             className="rounded-3xl border border-white/15 bg-[#111114]/95 p-6 shadow-2xl backdrop-blur-xl sm:p-10"
@@ -194,7 +188,7 @@ export default function ContactSection() {
               </MagneticButton>
             </div>
           </form>
-        </motion.div>
+        </PopUp>
       </div>
     </section>
   );

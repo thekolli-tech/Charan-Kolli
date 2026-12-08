@@ -42,7 +42,7 @@ export default function StoryChapterRail() {
   return (
     <aside
       aria-label="Story Chapter Navigation"
-      className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
+      className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 2xl:flex"
     >
       <div className="relative flex flex-col items-end gap-2.5 rounded-2xl border border-white/10 bg-[#09090b]/80 px-3 py-4 backdrop-blur-md">
         <div className="mb-1 h-16 w-[2px] self-center overflow-hidden rounded-full bg-white/10">

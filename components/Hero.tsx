@@ -13,6 +13,7 @@ import { ArrowRight, ArrowUpRight, Download, Compass } from "lucide-react";
 import { PERSONAL_BRAND, PROJECTS } from "@/data/portfolio";
 import { MOTION_EASE } from "@/lib/motion";
 import MagneticButton from "./MagneticButton";
+import { CircleOut, PopUp, SlideDown } from "./ScrollAnimations";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -53,17 +54,14 @@ export default function Hero() {
       >
         {/* Left: Kinetic Typography & Narrative Opening */}
         <div className="lg:col-span-7">
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: MOTION_EASE.precision }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#d6b88d]/30 bg-white/[0.04] px-3.5 py-1.5"
-          >
-            <Compass className="h-3.5 w-3.5 text-[#c81e24]" aria-hidden="true" />
-            <span className="font-mono-label text-[11px] font-semibold tracking-[0.2em] text-[#d6b88d] uppercase">
-              PROLOGUE · {PERSONAL_BRAND.positioning}
-            </span>
-          </motion.div>
+          <SlideDown>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#d6b88d]/30 bg-white/[0.04] px-3.5 py-1.5">
+              <Compass className="h-3.5 w-3.5 text-[#c81e24]" aria-hidden="true" />
+              <span className="font-mono-label text-[11px] font-semibold tracking-[0.2em] text-[#d6b88d] uppercase">
+                PROLOGUE · {PERSONAL_BRAND.positioning}
+              </span>
+            </div>
+          </SlideDown>
 
           {/* Split Kinetic Name Reveal with Scroll Parallax */}
           <h1 className="font-display mt-6 text-6xl leading-[0.9] tracking-tight uppercase sm:text-7xl lg:text-[6.5rem]">
@@ -110,42 +108,34 @@ export default function Hero() {
             {PERSONAL_BRAND.heroSubheadline}
           </motion.p>
 
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: MOTION_EASE.builder }}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            <MagneticButton>
-              <a
-                href="#about"
-                className="inline-flex items-center gap-2 rounded-md bg-[#c81e24] px-6 py-3.5 font-mono-label text-xs font-bold tracking-widest text-white uppercase shadow-[0_12px_32px_-10px_rgba(200,30,36,0.65)] transition-all hover:bg-[#a6161b]"
-              >
-                BEGIN THE STORY
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </MagneticButton>
+          <PopUp delay={0.22}>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <MagneticButton>
+                <a
+                  href="#about"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#c81e24] px-6 py-3.5 font-mono-label text-xs font-bold tracking-widest text-white uppercase shadow-[0_12px_32px_-10px_rgba(200,30,36,0.65)] transition-all hover:bg-[#a6161b]"
+                >
+                  BEGIN THE STORY
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </MagneticButton>
 
-            <MagneticButton>
-              <a
-                href={PERSONAL_BRAND.resumeUrl}
-                download
-                className="inline-flex items-center gap-2 rounded-md border border-[#d6b88d]/30 bg-white/[0.04] px-6 py-3.5 font-mono-label text-xs font-bold tracking-widest text-[#f6f4ef] uppercase transition-all hover:border-[#d6b88d]/60 hover:bg-white/10"
-              >
-                <Download className="h-4 w-4 text-[#d6b88d]" aria-hidden="true" />
-                DOWNLOAD RESUME
-              </a>
-            </MagneticButton>
-          </motion.div>
+              <MagneticButton>
+                <a
+                  href={PERSONAL_BRAND.resumeUrl}
+                  download
+                  className="inline-flex items-center gap-2 rounded-md border border-[#d6b88d]/30 bg-white/[0.04] px-6 py-3.5 font-mono-label text-xs font-bold tracking-widest text-[#f6f4ef] uppercase transition-all hover:border-[#d6b88d]/60 hover:bg-white/10"
+                >
+                  <Download className="h-4 w-4 text-[#d6b88d]" aria-hidden="true" />
+                  DOWNLOAD RESUME
+                </a>
+              </MagneticButton>
+            </div>
+          </PopUp>
         </div>
 
-        {/* Right: Interactive Architectural Venture Orbit Stage */}
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.16, ease: MOTION_EASE.builder }}
-          className="lg:col-span-5"
-        >
+        {/* Right: Interactive Architectural Venture Orbit Stage with Circle-Out Reveal */}
+        <CircleOut delay={0.12} className="lg:col-span-5">
           <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#111114]/90 p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-7">
             {/* Rotating Architectural Ring SVG */}
             <div className="relative mx-auto flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
@@ -263,7 +253,7 @@ export default function Hero() {
               </AnimatePresence>
             </div>
           </div>
-        </motion.div>
+        </CircleOut>
       </motion.div>
     </section>
   );

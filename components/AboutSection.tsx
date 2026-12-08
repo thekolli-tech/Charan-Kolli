@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { PERSONAL_BRAND } from "@/data/portfolio";
 import { MOTION_EASE } from "@/lib/motion";
+import { SlideDown } from "./ScrollAnimations";
 
 const STORY_BEATS = [
   {
@@ -54,12 +55,14 @@ export default function AboutSection() {
         <div className="grid items-start gap-12 lg:grid-cols-12">
           {/* Sticky Left Narrative Stage */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
-              CHAPTER I · THE STORY
-            </p>
-            <h2 className="font-display mt-2 text-5xl tracking-tight text-[#111111] uppercase sm:text-6xl">
-              {PERSONAL_BRAND.name.toUpperCase()}.
-            </h2>
+            <SlideDown>
+              <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
+                CHAPTER I · THE STORY
+              </p>
+              <h2 className="font-display mt-2 text-5xl tracking-tight text-[#111111] uppercase sm:text-6xl">
+                {PERSONAL_BRAND.name.toUpperCase()}.
+              </h2>
+            </SlideDown>
 
             <p className="font-editorial mt-5 text-2xl italic leading-snug text-[#27272a] sm:text-3xl">
               &ldquo;{STORY_BEATS[activeBeat].quote}&rdquo;
@@ -96,11 +99,11 @@ export default function AboutSection() {
             {STORY_BEATS.map((beat, idx) => (
               <motion.article
                 key={beat.code}
-                initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.88, y: 34 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 onViewportEnter={() => setActiveBeat(idx)}
-                viewport={{ once: false, amount: 0.55 }}
-                transition={{ duration: 0.45, ease: MOTION_EASE.precision }}
+                viewport={{ once: false, amount: 0.45 }}
+                transition={{ type: "spring", stiffness: 240, damping: 22 }}
                 onMouseEnter={() => setActiveBeat(idx)}
                 className={`rounded-3xl border p-7 transition-all duration-300 sm:p-8 ${
                   activeBeat === idx
