@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { PERSONAL_BRAND } from "@/data/portfolio";
-import { SlideDown } from "./ScrollAnimations";
+import { BookPageSpread, SlideDown } from "./ScrollAnimations";
 
 const STORY_BEATS = [
   {
@@ -100,23 +100,22 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Right Page: Scrolling Autobiography Pages */}
+          {/* Right Page: Scrolling Autobiography Pages with 3D BookPageSpread Turn */}
           <div className="space-y-6 lg:col-span-7">
             {STORY_BEATS.map((beat, idx) => (
-              <motion.article
-                key={beat.code}
-                initial={prefersReduced ? false : { opacity: 0, scale: 0.88, y: 34 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                onViewportEnter={() => setActiveBeat(idx)}
-                viewport={{ once: false, amount: 0.45 }}
-                transition={{ type: "spring", stiffness: 240, damping: 22 }}
-                onMouseEnter={() => setActiveBeat(idx)}
-                className={`rounded-3xl border p-7 transition-all duration-300 sm:p-8 ${
-                  activeBeat === idx
-                    ? "border-[#d4af37] bg-white shadow-[0_24px_50px_-24px_rgba(185,28,28,0.18)]"
-                    : "border-[#d4af37]/30 bg-white/80"
-                }`}
-              >
+              <BookPageSpread key={beat.code}>
+                <motion.article
+                  initial={prefersReduced ? false : { opacity: 0.7 }}
+                  whileInView={{ opacity: 1 }}
+                  onViewportEnter={() => setActiveBeat(idx)}
+                  viewport={{ once: false, amount: 0.45 }}
+                  onMouseEnter={() => setActiveBeat(idx)}
+                  className={`rounded-3xl border p-7 transition-all duration-300 sm:p-8 ${
+                    activeBeat === idx
+                      ? "border-[#d4af37] bg-white shadow-[0_24px_50px_-24px_rgba(185,28,28,0.18)]"
+                      : "border-[#d4af37]/30 bg-white/80"
+                  }`}
+                >
                 <div className="flex items-center justify-between border-b border-[#efe6d5] pb-3">
                   <span className="font-mono-label text-[11px] font-bold tracking-[0.2em] text-[#b91c1c] uppercase">
                     {beat.code}
@@ -144,7 +143,8 @@ export default function AboutSection() {
                     </span>
                   ))}
                 </div>
-              </motion.article>
+                </motion.article>
+              </BookPageSpread>
             ))}
           </div>
         </div>

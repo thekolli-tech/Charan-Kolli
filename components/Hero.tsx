@@ -32,9 +32,9 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // 3D book-cover opening lift as reader scrolls into Chapter I
-  const coverRotateY = useTransform(scrollYProgress, [0, 1], [0, -14]);
-  const coverScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  // 3D book-cover opening swing as reader scrolls into Chapter I
+  const coverRotateY = useTransform(scrollYProgress, [0, 1], [0, -68]);
+  const coverScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const auraRotate = useTransform(scrollYProgress, [0, 1], [0, 45]);
 
   const activeVenture = PROJECTS[activeIndex];

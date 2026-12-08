@@ -4,7 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { EXPERIENCE_ITEMS } from "@/data/portfolio";
 import { MOTION_EASE } from "@/lib/motion";
-import { SkewRise } from "./ScrollAnimations";
+import { BookPageSpread, SkewRise } from "./ScrollAnimations";
 
 export default function ExperienceSection() {
   const prefersReduced = useReducedMotion();
@@ -30,8 +30,9 @@ export default function ExperienceSection() {
           </p>
         </SkewRise>
 
-        {/* Structured Precision Timeline */}
-        <div className="relative mt-12 space-y-6 border-l-2 border-[#e4e0d8] pl-6 sm:pl-8">
+        {/* Structured Precision Timeline with 3D BookPageSpread */}
+        <BookPageSpread>
+          <div className="relative mt-12 space-y-6 border-l-2 border-[#e4e0d8] pl-6 sm:pl-8">
           {EXPERIENCE_ITEMS.map((item, idx) => (
             <motion.article
               key={item.role + item.organization}
@@ -78,7 +79,8 @@ export default function ExperienceSection() {
               </ul>
             </motion.article>
           ))}
-        </div>
+          </div>
+        </BookPageSpread>
       </div>
     </section>
   );

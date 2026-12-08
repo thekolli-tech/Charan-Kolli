@@ -27,19 +27,28 @@ function StickyVentureChapter({
     offset: ["start start", "end start"],
   });
 
-  // Subtle depth recede as the next chapter slides over
+  // 3D book page turn + depth recede as the next folio slides over
+  const rotateY = useTransform(
+    scrollYProgress,
+    [0, 0.85, 1],
+    [0, 0, index === total - 1 ? 0 : -42]
+  );
   const scale = useTransform(scrollYProgress, [0, 1], [1, index === total - 1 ? 1 : 0.94]);
-  const opacity = useTransform(scrollYProgress, [0, 0.9, 1], [1, 1, index === total - 1 ? 1 : 0.6]);
+  const opacity = useTransform(scrollYProgress, [0, 0.9, 1], [1, 1, index === total - 1 ? 1 : 0.45]);
 
   return (
     <div
       ref={containerRef}
       className="lg:sticky lg:top-24"
-      style={{ zIndex: 10 + index }}
+      style={{ zIndex: 10 + index, perspective: 1800 }}
     >
       <motion.article
-        style={prefersReduced ? undefined : { scale, opacity }}
-        className="grid items-center gap-8 rounded-3xl border border-white/15 bg-[#111114] p-6 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.85)] sm:p-10 lg:grid-cols-12"
+        style={
+          prefersReduced
+            ? undefined
+            : { rotateY, scale, opacity, transformOrigin: "left center" }
+        }
+        className="grid items-center gap-8 rounded-3xl border border-[#d4af37]/30 bg-[#121015] p-6 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.85)] sm:p-10 lg:grid-cols-12"
       >
         {/* Browser-Framed Live Screenshot with Scroll-Played Circle-Out */}
         <div className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"}`}>

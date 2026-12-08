@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { JOURNEY_STEPS } from "@/data/portfolio";
 import { MOTION_EASE } from "@/lib/motion";
-import { CurtainWipe, PerspectiveFold } from "./ScrollAnimations";
+import { BookPageSpread, CurtainWipe, PerspectiveFold } from "./ScrollAnimations";
 
 function BlueprintDiagram({ activeIdx }: { activeIdx: number }) {
   if (activeIdx === 0) {
@@ -85,7 +85,8 @@ export default function JourneySection() {
           </p>
         </CurtainWipe>
 
-        <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
+        <BookPageSpread>
+          <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
           {/* Left: Interactive Chapter Timeline with Left-Slide Entrance */}
           <div className="space-y-3 lg:col-span-6">
             {JOURNEY_STEPS.map((step, idx) => {
@@ -173,7 +174,8 @@ export default function JourneySection() {
               </div>
             </div>
           </PerspectiveFold>
-        </div>
+          </div>
+        </BookPageSpread>
       </div>
     </section>
   );

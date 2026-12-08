@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Code2, Sparkles, TrendingUp, Briefcase } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/portfolio";
 import { MOTION_EASE } from "@/lib/motion";
+import { BookPageSpread } from "./ScrollAnimations";
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   software: <Code2 className="h-5 w-5 text-[#c81e24]" aria-hidden="true" />,
@@ -58,8 +59,9 @@ export default function SkillsSection() {
           </p>
         </motion.div>
 
-        {/* Interactive Technical Visualization */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+        {/* Interactive Technical Visualization wrapped in 3D BookPageSpread */}
+        <BookPageSpread>
+          <div className="mt-12 grid gap-6 lg:grid-cols-12">
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
             {SKILL_CATEGORIES.map((category, idx) => {
               const isSelected = category.id === selectedId;
@@ -180,7 +182,8 @@ export default function SkillsSection() {
               </p>
             </div>
           </motion.div>
-        </div>
+          </div>
+        </BookPageSpread>
       </div>
     </section>
   );
