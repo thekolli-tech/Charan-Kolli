@@ -1,0 +1,393 @@
+export interface ProjectItem {
+  id: string;
+  number: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  category: string;
+  website: string;
+  displayUrl: string;
+  logo: string;
+  screenshot: string;
+  shortDescription: string;
+  fullOverview: string;
+  involvement: string[];
+  technologies: string[];
+  platformContext: string;
+  personalContributionNote: string;
+  highlights: { label: string; detail: string }[];
+  brandNote?: string;
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: string[];
+}
+
+export interface JourneyItem {
+  phase: string;
+  title: string;
+  focus: string;
+  description: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  organization: string;
+  scope: string;
+  highlights: string[];
+}
+
+export const PERSONAL_BRAND = {
+  name: "Charan Teja Kolli",
+  shortName: "CHARAN.",
+  firstName: "CHARAN TEJA",
+  lastName: "KOLLI.",
+  eyebrow: "ENTREPRENEUR · TECH ENTHUSIAST · PRODUCT BUILDER",
+  positioning: "Entrepreneur | Technology Enthusiast | Product Builder",
+  email: "contact@charantejakolli.com",
+  linkedin: "https://www.linkedin.com/in/charantejakolli",
+  github: "https://github.com/charantejakolli",
+  resumeUrl: "/resume/Charan-Teja-Kolli-Resume.pdf",
+  introParagraphs: [
+    "I'm Charan Teja Kolli, an entrepreneur and technology-focused product builder passionate about creating digital products, developing innovative solutions and building businesses.",
+    "My interests span software engineering, artificial intelligence, digital growth, branding and business strategy. I believe in turning ideas into meaningful products through experimentation, technology and execution.",
+  ],
+  interests: [
+    "Software Development",
+    "Artificial Intelligence",
+    "SaaS Product Development",
+    "Digital Marketing",
+    "Business Development",
+    "Brand Strategy",
+    "Product Management",
+    "Technology Innovation",
+  ],
+  primaryStack: [
+    "React",
+    "TypeScript",
+    "Node.js",
+    "NestJS",
+    "PostgreSQL",
+    "AI Workflows",
+  ],
+};
+
+export const MARQUEE_ITEMS = [
+  "PRODUCT BUILDER",
+  "AI INTEGRATION",
+  "SAAS ARCHITECTURE",
+  "DIGITAL GROWTH",
+  "FULL STACK DEVELOPMENT",
+  "BRAND STRATEGY",
+  "BUSINESS EXECUTION",
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: "software",
+    title: "Software & Development",
+    subtitle: "Full-stack engineering & scalable systems",
+    items: [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "NestJS",
+      "PostgreSQL",
+    ],
+  },
+  {
+    id: "ai",
+    title: "Artificial Intelligence",
+    subtitle: "Practical intelligence & workflow automation",
+    items: [
+      "AI integration",
+      "AI-assisted workflows",
+      "Automation",
+    ],
+  },
+  {
+    id: "growth",
+    title: "Digital Growth",
+    subtitle: "Acquisition, performance & brand reach",
+    items: [
+      "Digital marketing",
+      "Meta Ads",
+      "Lead generation",
+      "SEO",
+      "Campaign management",
+    ],
+  },
+  {
+    id: "business",
+    title: "Business & Product",
+    subtitle: "From concept & positioning to execution",
+    items: [
+      "Product strategy",
+      "Business development",
+      "Branding",
+      "Project management",
+    ],
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "genemax",
+    number: "01",
+    slug: "genemax-it-solutions",
+    name: "Genemax IT Solutions",
+    tagline: "IT Services, AI & Digital Transformation",
+    category: "Digital Growth & Brand Strategy",
+    website: "https://genemaxit.com",
+    displayUrl: "genemaxit.com",
+    logo: "/projects/genemax-logo.png",
+    screenshot: "/projects/genemax-screenshot.png",
+    shortDescription:
+      "A technology company working across software solutions, digital transformation, IT consulting, cybersecurity, and business technology services.",
+    fullOverview:
+      "Genemax IT Solutions Pvt. Ltd. is a Bengaluru-based IT, AI, and BPO services company helping startups, SMEs, and enterprises streamline operations, build scalable web and software platforms, and adopt security-first digital transformation.",
+    involvement: [
+      "Digital marketing",
+      "Meta advertising campaigns",
+      "Social media management",
+      "Brand and creative development",
+      "Lead generation",
+      "Marketing strategy",
+      "Product marketing and client communication",
+    ],
+    technologies: [
+      "Meta Ads Manager",
+      "SEO & Analytics",
+      "Brand & Creative Systems",
+      "Lead Generation Funnels",
+    ],
+    platformContext:
+      "Genemax IT Solutions Pvt. Ltd. operates as a multi-service IT consulting, custom software, cybersecurity, and BPO/ITES organization.",
+    personalContributionNote:
+      "My work at Genemax IT Solutions focused on growth, positioning, and market execution—specifically running Meta ad campaigns, managing social presence, developing brand creatives, driving lead generation, and supporting product marketing and client communication.",
+    highlights: [
+      {
+        label: "Growth & Paid Acquisition",
+        detail:
+          "Planned and managed Meta advertising campaigns and lead generation funnels tailored to B2B IT and digital transformation services.",
+      },
+      {
+        label: "Brand & Creative Direction",
+        detail:
+          "Developed brand messaging, creative assets, and social media presence to communicate technical capabilities clearly to business clients.",
+      },
+      {
+        label: "Product Marketing & Client Alignment",
+        detail:
+          "Bridged marketing strategy with client communication to position software, AI, and consulting offerings effectively.",
+      },
+    ],
+  },
+  {
+    id: "gsign",
+    number: "02",
+    slug: "gsign",
+    name: "GSIGN",
+    tagline: "AI-Powered Electronic Signature & Agreement SaaS",
+    category: "SaaS Product & Full-Stack Engineering",
+    website: "https://gsign.in",
+    displayUrl: "gsign.in",
+    logo: "/projects/gsign-logo.png",
+    screenshot: "/projects/gsign-screenshot.png",
+    shortDescription:
+      "An electronic signature SaaS platform designed to simplify digital document workflows, AI-assisted agreement drafting, templates, and online signing.",
+    fullOverview:
+      "GSIGN (powered by Genemax IT Solution Pvt. Ltd.) is an enterprise digital agreement and electronic signature SaaS platform featuring INK AI Agreement Creator, reusable templates, Electronic Signature, Aadhaar eSign, Digital Signature (DSC), Smart Document Scan, and an encrypted Document Vault.",
+    brandNote:
+      "GSIGN is currently undergoing a brand transition. The existing website and product identity are preserved until the rebrand is implemented.",
+    involvement: [
+      "Product concept and development",
+      "Product architecture and planning",
+      "Frontend and backend development",
+      "SaaS functionality",
+      "AI integration",
+      "Payment integration",
+      "Product branding and user experience",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "AI Integration",
+      "Payment Gateway",
+    ],
+    platformContext:
+      "GSIGN is offered under Genemax IT Solution Pvt. Ltd. with tiered SaaS plans (Starter, Business, Professional) and multi-modal signing workflows.",
+    personalContributionNote:
+      "I led the product concept, system architecture, full-stack frontend and backend engineering, SaaS subscription/payment integration, AI workflow integration, and overall product branding and UX.",
+    highlights: [
+      {
+        label: "End-to-End SaaS Architecture",
+        detail:
+          "Architected and built the frontend and backend workflows for document creation, signing fields, vault storage, and subscription plans.",
+      },
+      {
+        label: "AI & Workflow Integration",
+        detail:
+          "Integrated AI-assisted agreement drafting and smart document workflows to reduce turnaround time from prompt to signed contract.",
+      },
+      {
+        label: "Payments & Product Experience",
+        detail:
+          "Implemented payment gateway billing flows alongside a clean, accessible user experience for individuals and businesses.",
+      },
+    ],
+  },
+  {
+    id: "paperpuff",
+    number: "03",
+    slug: "paperpuff",
+    name: "PaperPuff",
+    tagline: "Instant-Delivery Digital Resource & Bundle Storefront",
+    category: "Digital Commerce & Product Execution",
+    website: "https://paperpuff.shop",
+    displayUrl: "paperpuff.shop",
+    logo: "/projects/paperpuff-logo.jpg",
+    screenshot: "/projects/paperpuff-screenshot.png",
+    shortDescription:
+      "An instant-unlock digital storefront ('A little puff of knowledge') offering curated AI prompt vaults, marketing templates, and creator bundles via zero-login Razorpay checkout.",
+    fullOverview:
+      "PaperPuff is a direct-to-consumer digital resource storefront built around a tactile 'Digital Sketchbook' aesthetic. It curates 12 digital bundles across AI & Prompts, Marketing & Data, Videos & Animation, and Software—allowing buyers to pay once via Razorpay (UPI, GPay, PhonePe, Paytm, or cards) without account creation and unlock instant PDF downloads.",
+    involvement: [
+      "Digital storefront concept and product positioning",
+      "Zero-login instant-fulfillment checkout flow",
+      "Curated 12-bundle catalog & category structure",
+      "Razorpay payment & instant PDF delivery integration",
+    ],
+    technologies: [
+      "Web Storefront",
+      "Razorpay Checkout",
+      "Instant PDF Delivery",
+    ],
+    platformContext:
+      "PaperPuff operates as an independent digital knowledge and creator-toolkit e-commerce storefront at paperpuff.shop.",
+    personalContributionNote:
+      "Built the storefront experience, structured the 12-item bundle catalog and pricing tiers, and implemented the frictionless Razorpay-to-instant-PDF fulfillment flow.",
+    highlights: [
+      {
+        label: "Frictionless Zero-Login Commerce",
+        detail:
+          "Eliminated account-creation drop-off with a 3-step flow: Pick a Bundle, Pay via Razorpay, and Download Now.",
+      },
+      {
+        label: "Curated Digital Catalog",
+        detail:
+          "Organized 12 digital bundles across AI & Prompts, Marketing & Data, Videos & Animation, and Software with preview modals and cart support.",
+      },
+    ],
+  },
+  {
+    id: "propertystudio",
+    number: "04",
+    slug: "property-studio",
+    name: "Property Studio",
+    tagline: "Data-Masked Real Estate Media & Community Platform",
+    category: "Web Platform & Pre-Launch Architecture",
+    website: "https://propertystudio.org",
+    displayUrl: "propertystudio.org",
+    logo: "/projects/propertystudio-logo.svg",
+    screenshot: "/projects/propertystudio-screenshot.png",
+    shortDescription:
+      "A real estate media and community platform presented by Swamy Reddy Javidi, designed as a data-masked, spam-free global property discovery ecosystem.",
+    fullOverview:
+      "Property Studio (by Swamy Reddy Javidi) unifies real estate visual stories, market trends, and an upcoming Unbiased Micro-Market Valuation Matrix inside a data-masked, spam-free portal with role-based pre-launch access for Buyers, Developers, and Realtors.",
+    involvement: [
+      "Pre-launch web platform implementation",
+      "Role-based onboarding flow (Buyer, Developer, Realtor)",
+      "WhatsApp-integrated spam-free early access capture",
+      "Interactive intro & responsive UI execution",
+    ],
+    technologies: [
+      "Responsive Web UI",
+      "WhatsApp Onboarding Flow",
+      "Interactive Intro Experience",
+    ],
+    platformContext:
+      "Property Studio is founded and presented by Swamy Reddy Javidi as a real estate media and community platform.",
+    personalContributionNote:
+      "Clearly distinguishing ownership from execution: Property Studio is founded and presented by Swamy Reddy Javidi; my verified contribution covers the web platform implementation, interactive intro experience, and role-based WhatsApp pre-launch registration flow.",
+    highlights: [
+      {
+        label: "Role-Based Pre-Launch Funnel",
+        detail:
+          "Implemented segmented pre-launch registration supporting Buyer, Developer, and Realtor profiles with direct WhatsApp confirmation.",
+      },
+      {
+        label: "Interactive Brand Presentation",
+        detail:
+          "Delivered the pre-launch web experience with skip/replay intro controls and clear positioning around data-masked, spam-free discovery.",
+      },
+    ],
+  },
+];
+
+export const JOURNEY_STEPS: JourneyItem[] = [
+  {
+    phase: "01 · FOUNDATION",
+    title: "Software Engineering & Web Systems",
+    focus: "React, TypeScript, Node.js, NestJS & PostgreSQL",
+    description:
+      "Built a strong technical foundation in full-stack JavaScript/TypeScript engineering—designing clean interfaces, APIs, and relational data models that turn concepts into working software.",
+  },
+  {
+    phase: "02 · GROWTH",
+    title: "Digital Marketing, Meta Ads & Brand Strategy",
+    focus: "Acquisition, Positioning & Client Communication",
+    description:
+      "Expanded beyond code into real-world market execution—running Meta advertising campaigns, managing social channels, crafting brand creatives, and building lead generation pipelines.",
+  },
+  {
+    phase: "03 · PRODUCT",
+    title: "SaaS Architecture & AI Integration",
+    focus: "End-to-End Product Ownership",
+    description:
+      "Combined engineering, UX, AI-assisted workflows, and payment systems to architect and ship complete SaaS and digital commerce products from zero to launch.",
+  },
+  {
+    phase: "04 · VENTURES",
+    title: "Entrepreneurial Execution",
+    focus: "Building Practical Business Solutions",
+    description:
+      "Applying technology, experimentation, and business strategy together to launch products, collaborate with founders, and solve practical problems.",
+  },
+];
+
+export const EXPERIENCE_ITEMS: ExperienceItem[] = [
+  {
+    role: "Product Builder & Full-Stack Developer",
+    organization: "GSIGN (by Genemax IT Solution Pvt. Ltd.)",
+    scope: "SaaS Product Architecture, Engineering & AI Integration",
+    highlights: [
+      "Led product concept, architecture planning, and full-stack frontend/backend development for an electronic signature SaaS platform.",
+      "Integrated AI-assisted document workflows, payment gateway billing, and cohesive product branding/UX.",
+    ],
+  },
+  {
+    role: "Digital Marketing & Growth Strategist",
+    organization: "Genemax IT Solutions Pvt. Ltd.",
+    scope: "Performance Marketing, Brand Strategy & Lead Generation",
+    highlights: [
+      "Managed Meta advertising campaigns, social media channels, and lead generation funnels for IT and digital transformation services.",
+      "Collaborated on brand/creative development, marketing strategy, and product marketing communication.",
+    ],
+  },
+  {
+    role: "Creator & Product Execution",
+    organization: "PaperPuff & Independent Web Ventures",
+    scope: "Digital Commerce & Web Platform Delivery",
+    highlights: [
+      "Designed and launched PaperPuff—an instant-delivery digital resource storefront powered by zero-login Razorpay checkout.",
+      "Built the pre-launch web platform and role-based WhatsApp onboarding experience for Property Studio.",
+    ],
+  },
+];
