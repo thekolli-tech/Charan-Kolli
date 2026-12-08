@@ -5,10 +5,9 @@ import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-moti
 import { SPRING_CONFIG } from "@/lib/motion";
 
 /**
- * PERSONAL AURA SYSTEM
- * Subtle cursor-responsive vermilion & warm sandalwood atmospheric light
- * that follows pointer movement on desktop and falls back cleanly on touch
- * or reduced-motion devices.
+ * DIVINE PERSONAL AURA SYSTEM
+ * Luminous golden-sandalwood & vermilion atmospheric aureole following the
+ * reader's pointer across desktop, with a serene static halo on touch/reduced-motion.
  */
 export default function PersonalAura() {
   const prefersReduced = useReducedMotion();
@@ -40,8 +39,8 @@ export default function PersonalAura() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
       >
-        <div className="absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#c81e24]/[0.07] blur-[120px]" />
-        <div className="absolute bottom-1/4 left-1/4 h-80 w-80 rounded-full bg-[#d6b88d]/[0.05] blur-[120px]" />
+        <div className="absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#d4af37]/[0.08] blur-[120px]" />
+        <div className="absolute bottom-1/4 left-1/4 h-80 w-80 rounded-full bg-[#b91c1c]/[0.07] blur-[120px]" />
       </div>
     );
   }
@@ -51,7 +50,6 @@ export default function PersonalAura() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
     >
-      {/* Primary vermilion & warm sandalwood cursor aura */}
       <motion.div
         style={{
           x: smoothX,
@@ -59,7 +57,7 @@ export default function PersonalAura() {
           translateX: "-50%",
           translateY: "-50%",
         }}
-        className="h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(200,30,36,0.13)_0%,rgba(214,184,141,0.06)_38%,transparent_70%)]"
+        className="h-[540px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.13)_0%,rgba(185,28,28,0.08)_38%,transparent_72%)]"
       />
     </div>
   );

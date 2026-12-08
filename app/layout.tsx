@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Anton, Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PERSONAL_BRAND } from "@/data/portfolio";
 
@@ -10,8 +10,8 @@ const anton = Anton({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
+const cormorant = Cormorant_Garamond({
+  weight: ["400", "600", "700"],
   style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-serif",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: `%s | ${PERSONAL_BRAND.name}`,
   },
   description:
-    "Storytelling portfolio of Charan Teja Kolli — Full-Stack AI Engineer showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
+    "Autobiography & interactive book portfolio of Charan Teja Kolli — Full-Stack AI Engineer showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
   keywords: [
     "Charan Teja Kolli",
     "Full-Stack AI Engineer",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     siteName: PERSONAL_BRAND.name,
     title: `${PERSONAL_BRAND.name} — ${PERSONAL_BRAND.positioning}`,
     description:
-      "Entrepreneur and technology-focused product builder creating digital products, SaaS platforms, AI workflows, and growth systems.",
+      "Full-Stack AI Engineer creating digital products, SaaS platforms, AI workflows, and growth systems.",
     images: [
       {
         url: "/projects/gsign-screenshot.png",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${PERSONAL_BRAND.name} — ${PERSONAL_BRAND.positioning}`,
     description:
-      "Entrepreneur and technology-focused product builder creating digital products, SaaS platforms, and growth systems.",
+      "Full-Stack AI Engineer creating digital products, SaaS platforms, and growth systems.",
     images: ["/projects/gsign-screenshot.png"],
   },
   robots: {
@@ -97,9 +97,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${anton.variable} ${cormorant.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#09090b] text-[#f6f4ef] selection:bg-[#dc2626] selection:text-white">
+      <body className="min-h-screen bg-[#09080b] text-[#f7f2e7] selection:bg-[#d4af37] selection:text-[#09080b]">
         {children}
       </body>
     </html>

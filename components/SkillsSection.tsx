@@ -34,7 +34,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="border-b border-[#e4e0d8] bg-[#f6f4ef] py-20 text-[#111111] sm:py-28"
+      className="border-b border-[#d4af37]/30 bg-[#f7f2e7] py-20 text-[#161311] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
@@ -45,11 +45,11 @@ export default function SkillsSection() {
           className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
         >
           <div>
-            <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
-              CHAPTER III · THE ARSENAL
+            <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#b91c1c] uppercase">
+              CHAPTER III · THE CRAFT
             </p>
-            <h2 className="font-display mt-2 text-4xl tracking-tight text-[#111111] uppercase sm:text-5xl lg:text-6xl">
-              SKILLS &amp; TECHNOLOGIES.
+            <h2 className="font-display mt-2 text-4xl tracking-tight text-[#161311] uppercase sm:text-5xl lg:text-6xl">
+              SKILLS &amp; CAPABILITIES.
             </h2>
           </div>
           <p className="font-editorial max-w-md text-xl italic text-[#52525b]">
@@ -142,8 +142,8 @@ export default function SkillsSection() {
             <div className="sticky top-24 flex h-full flex-col justify-between rounded-3xl border border-[#111111]/15 bg-[#09090b] p-7 text-[#f6f4ef] shadow-xl">
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="font-mono-label text-[10px] font-bold tracking-[0.2em] text-[#d6b88d] uppercase">
-                    DISCIPLINE FOCUS
+                  <span className="font-mono-label text-[10px] font-bold tracking-[0.2em] text-[#d4af37] uppercase">
+                    CODEX INSPECTOR
                   </span>
                   <span className="font-mono-label text-[10px] text-zinc-500">
                     {selectedCategory.items.length} NODES

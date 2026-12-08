@@ -15,7 +15,7 @@ export default function StoryProgress() {
     <motion.div
       style={{ scaleX }}
       aria-hidden="true"
-      className="fixed top-0 right-0 left-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#dc2626] via-[#f97316] to-[#f6f4ef]"
+      className="fixed top-0 right-0 left-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#d4af37] via-[#b91c1c] to-[#f7f2e7]"
     />
   );
 }

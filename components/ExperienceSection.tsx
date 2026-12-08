@@ -12,15 +12,15 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-b border-[#e4e0d8] bg-[#f6f4ef] py-20 text-[#111111] sm:py-28"
+      className="border-b border-[#d4af37]/30 bg-[#f7f2e7] py-20 text-[#161311] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SkewRise className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
-              CHAPTER V · EXECUTION RECORD
+            <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#b91c1c] uppercase">
+              CHAPTER V · THE LEDGER
             </p>
-            <h2 className="font-display mt-2 text-4xl tracking-tight text-[#111111] uppercase sm:text-5xl lg:text-6xl">
+            <h2 className="font-display mt-2 text-4xl tracking-tight text-[#161311] uppercase sm:text-5xl lg:text-6xl">
               EXPERIENCE.
             </h2>
           </div>
@@ -48,7 +48,7 @@ export default function ExperienceSection() {
               {/* Timeline Node */}
               <span
                 aria-hidden="true"
-                className="absolute top-8 -left-[33px] h-3.5 w-3.5 rounded-full border-2 border-[#f6f4ef] bg-[#c81e24] sm:-left-[41px]"
+                className="absolute top-8 -left-[33px] h-3.5 w-3.5 rounded-full border-2 border-[#d4af37] bg-[#b91c1c] sm:-left-[41px]"
               />
 
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">

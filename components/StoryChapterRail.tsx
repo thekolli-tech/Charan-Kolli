@@ -4,13 +4,13 @@ import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const CHAPTERS = [
-  { id: "hero", code: "00", label: "PROLOGUE" },
-  { id: "about", code: "01", label: "THESIS" },
-  { id: "journey", code: "02", label: "ARC" },
-  { id: "skills", code: "03", label: "CONSTELLATION" },
-  { id: "projects", code: "04", label: "VENTURES" },
-  { id: "experience", code: "05", label: "RECORD" },
-  { id: "contact", code: "06", label: "EPILOGUE" },
+  { id: "hero", code: "00", label: "COVER" },
+  { id: "about", code: "I", label: "THE SPARK" },
+  { id: "journey", code: "II", label: "THE ARC" },
+  { id: "skills", code: "III", label: "THE CRAFT" },
+  { id: "projects", code: "IV", label: "CHRONICLES" },
+  { id: "experience", code: "V", label: "LEDGER" },
+  { id: "contact", code: "VI", label: "SIGNING" },
 ];
 
 export default function StoryChapterRail() {
@@ -41,14 +41,14 @@ export default function StoryChapterRail() {
 
   return (
     <aside
-      aria-label="Story Chapter Navigation"
+      aria-label="Book Bookmark Navigation"
       className="fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 2xl:flex"
     >
-      <div className="relative flex flex-col items-end gap-2.5 rounded-2xl border border-white/10 bg-[#09090b]/80 px-3 py-4 backdrop-blur-md">
+      <div className="relative flex flex-col items-end gap-2.5 rounded-2xl border border-[#d4af37]/25 bg-[#09080b]/85 px-3 py-4 backdrop-blur-md">
         <div className="mb-1 h-16 w-[2px] self-center overflow-hidden rounded-full bg-white/10">
           <motion.div
             style={{ scaleY: smoothProgress }}
-            className="h-full w-full origin-top bg-gradient-to-b from-[#c81e24] to-[#d6b88d]"
+            className="h-full w-full origin-top bg-gradient-to-b from-[#d4af37] to-[#b91c1c]"
           />
         </div>
         {CHAPTERS.map((ch) => {
@@ -62,7 +62,7 @@ export default function StoryChapterRail() {
               <span
                 className={`font-mono-label text-[9px] font-bold tracking-widest transition-all ${
                   isCurrent
-                    ? "translate-x-0 text-[#f6f4ef] opacity-100"
+                    ? "translate-x-0 text-[#f7f2e7] opacity-100"
                     : "translate-x-1 text-zinc-500 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                 }`}
               >
@@ -71,8 +71,8 @@ export default function StoryChapterRail() {
               <span
                 className={`flex h-6 w-6 items-center justify-center rounded-full font-mono-label text-[9px] font-bold transition-all ${
                   isCurrent
-                    ? "scale-110 bg-[#c81e24] text-white shadow-[0_0_16px_rgba(200,30,36,0.65)]"
-                    : "border border-white/15 bg-white/5 text-zinc-400 group-hover:border-[#d6b88d]/60 group-hover:text-[#d6b88d]"
+                    ? "scale-110 bg-[#d4af37] text-[#09080b] shadow-[0_0_16px_rgba(212,175,55,0.6)]"
+                    : "border border-white/15 bg-white/5 text-zinc-400 group-hover:border-[#d4af37]/60 group-hover:text-[#d4af37]"
                 }`}
               >
                 {ch.code}

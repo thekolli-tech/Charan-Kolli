@@ -10,8 +10,8 @@ export default function Footer() {
           <Link href="/" className="font-display text-2xl tracking-wide text-[#f6f4ef]">
             {PERSONAL_BRAND.name.toUpperCase()}
           </Link>
-          <p className="mt-1 font-mono-label text-[11px] tracking-wider text-zinc-500">
-            {PERSONAL_BRAND.positioning}
+          <p className="mt-1 font-mono-label text-[11px] tracking-wider text-[#d4af37]/80">
+            {PERSONAL_BRAND.positioning} · Autobiography Edition
           </p>
         </div>
 
