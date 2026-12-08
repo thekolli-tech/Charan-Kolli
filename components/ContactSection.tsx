@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle, Download } from "lucide-react";
 import { PERSONAL_BRAND } from "@/data/portfolio";
+import { MOTION_EASE } from "@/lib/motion";
+import MagneticButton from "./MagneticButton";
 
 export default function ContactSection() {
+  const prefersReduced = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -47,29 +50,34 @@ export default function ContactSection() {
       id="contact"
       className="bg-architectural-grid relative overflow-hidden bg-[#09090b] py-20 text-[#f6f4ef] sm:py-28"
     >
-      <div
+      {/* Atmospheric Closing Horizon Glow (Vermilion + Warm Sandalwood) */}
+      <motion.div
+        initial={prefersReduced ? false : { opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.9 }}
         aria-hidden="true"
-        className="pointer-events-none absolute right-1/2 bottom-0 h-[380px] w-[620px] translate-x-1/2 rounded-full bg-[#dc2626]/10 blur-[120px]"
+        className="pointer-events-none absolute right-1/2 bottom-0 h-[420px] w-[720px] translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(200,30,36,0.16)_0%,rgba(214,184,141,0.08)_45%,transparent_75%)] blur-[110px]"
       />
 
       <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
         <div className="text-center">
-          <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#dc2626] uppercase">
+          <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#c81e24] uppercase">
             EPILOGUE · THE NEXT CHAPTER
           </p>
           <h2 className="font-display mt-2 text-5xl tracking-tight text-[#f6f4ef] uppercase sm:text-6xl lg:text-7xl">
             LET&apos;S BUILD TOGETHER.
           </h2>
-          <p className="font-editorial mx-auto mt-3 max-w-xl text-xl italic text-zinc-300">
+          <p className="font-editorial mx-auto mt-3 max-w-xl text-xl italic text-[#d6b88d]">
             &ldquo;Every meaningful product starts with a conversation.&rdquo;
           </p>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.55, ease: MOTION_EASE.ambition }}
           className="mt-12"
         >
           <form
@@ -94,7 +102,7 @@ export default function ContactSection() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Charan Teja"
-                  className="mt-2 w-full rounded-xl border border-white/15 bg-[#09090b] px-4 py-3 text-sm text-[#f6f4ef] placeholder:text-zinc-600 focus:border-[#dc2626] focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-white/15 bg-[#09090b] px-4 py-3 text-sm text-[#f6f4ef] placeholder:text-zinc-600 transition-colors focus:border-[#c81e24] focus:outline-none"
                 />
               </div>
 
@@ -113,7 +121,7 @@ export default function ContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-2 w-full rounded-xl border border-white/15 bg-[#09090b] px-4 py-3 text-sm text-[#f6f4ef] placeholder:text-zinc-600 focus:border-[#dc2626] focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-white/15 bg-[#09090b] px-4 py-3 text-sm text-[#f6f4ef] placeholder:text-zinc-600 transition-colors focus:border-[#c81e24] focus:outline-none"
                 />
               </div>
             </div>
@@ -134,48 +142,56 @@ export default function ContactSection() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share your product idea, SaaS challenge, or collaboration goal."
-                className="mt-2 w-full resize-y rounded-xl border border-white/15 bg-[#09090b] px-4 py-3 text-sm text-[#f6f4ef] placeholder:text-zinc-600 focus:border-[#dc2626] focus:outline-none"
+                className="mt-2 w-full resize-y rounded-xl border border-white/15 bg-[#09090b] px-4 py-3 text-sm text-[#f6f4ef] placeholder:text-zinc-600 transition-colors focus:border-[#c81e24] focus:outline-none"
               />
             </div>
 
             {status === "success" && (
-              <div
+              <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
                 role="status"
                 className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
               >
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{feedback}</span>
-              </div>
+              </motion.div>
             )}
 
             {status === "error" && (
-              <div
+              <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
                 role="alert"
                 className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
               >
                 <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{feedback}</span>
-              </div>
+              </motion.div>
             )}
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#dc2626] px-6 py-4 font-mono-label text-xs font-bold tracking-widest text-white uppercase transition-all hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                {status === "submitting" ? "SENDING..." : "SEND MESSAGE"}
-              </button>
+              <MagneticButton className="flex-1" strength={0.12}>
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#c81e24] px-6 py-4 font-mono-label text-xs font-bold tracking-widest text-white uppercase shadow-[0_10px_28px_-10px_rgba(200,30,36,0.7)] transition-all hover:bg-[#a6161b] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  {status === "submitting" ? "SENDING..." : "SEND MESSAGE"}
+                </button>
+              </MagneticButton>
 
-              <a
-                href={PERSONAL_BRAND.resumeUrl}
-                download
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-4 font-mono-label text-xs font-bold tracking-widest text-[#f6f4ef] uppercase transition-colors hover:border-white/35 hover:bg-white/10"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                RESUME PDF
-              </a>
+              <MagneticButton strength={0.16}>
+                <a
+                  href={PERSONAL_BRAND.resumeUrl}
+                  download
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#d6b88d]/30 bg-white/5 px-6 py-4 font-mono-label text-xs font-bold tracking-widest text-[#f6f4ef] uppercase transition-colors hover:border-[#d6b88d]/60 hover:bg-white/10 sm:w-auto"
+                >
+                  <Download className="h-4 w-4 text-[#d6b88d]" aria-hidden="true" />
+                  RESUME PDF
+                </a>
+              </MagneticButton>
             </div>
           </form>
         </motion.div>

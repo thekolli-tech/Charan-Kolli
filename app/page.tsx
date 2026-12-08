@@ -1,5 +1,6 @@
 import React from "react";
 import StoryProgress from "@/components/StoryProgress";
+import PersonalAura from "@/components/PersonalAura";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import CrossedMarquee from "@/components/CrossedMarquee";
@@ -15,6 +16,7 @@ export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <StoryProgress />
+      <PersonalAura />
       <Navbar />
       <main className="flex-1">
         <Hero />
