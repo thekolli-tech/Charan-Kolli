@@ -7,25 +7,25 @@ export default function CrossedMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="relative -my-2 overflow-hidden bg-[#f8f7f4] py-10 sm:py-12"
+      className="relative -my-2 overflow-hidden bg-[#09090b] py-10 sm:py-12"
     >
-      {/* Black diagonal ribbon */}
-      <div className="relative z-10 -mx-8 rotate-[2.2deg] bg-[#111111] py-3.5 text-white shadow-md">
+      {/* Ivory-ink ribbon */}
+      <div className="relative z-10 -mx-8 rotate-[2deg] border-y border-white/15 bg-[#16161a] py-3.5 text-[#f6f4ef] shadow-md">
         <div className="flex w-max animate-marquee-left items-center gap-8 whitespace-nowrap">
           {repeated.map((item, idx) => (
             <span
-              key={`black-${idx}`}
+              key={`dark-${idx}`}
               className="font-display flex items-center gap-8 text-lg tracking-wider uppercase sm:text-xl"
             >
               <span>{item}</span>
-              <span className="text-[#c81e24]">✦</span>
+              <span className="text-[#dc2626]">✦</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* Red diagonal ribbon */}
-      <div className="relative z-20 -mx-8 -mt-4 -rotate-[2deg] bg-[#c81e24] py-3.5 text-white shadow-lg">
+      {/* Crimson diagonal ribbon */}
+      <div className="relative z-20 -mx-8 -mt-4 -rotate-[1.8deg] bg-[#dc2626] py-3.5 text-white shadow-xl">
         <div className="flex w-max animate-marquee-right items-center gap-8 whitespace-nowrap">
           {repeated.map((item, idx) => (
             <span

@@ -1,4 +1,5 @@
 import React from "react";
+import StoryProgress from "@/components/StoryProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import CrossedMarquee from "@/components/CrossedMarquee";
@@ -13,6 +14,7 @@ import Footer from "@/components/Footer";
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
+      <StoryProgress />
       <Navbar />
       <main className="flex-1">
         <Hero />

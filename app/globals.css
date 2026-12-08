@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg-paper: #f8f7f4;
-  --bg-card: #ffffff;
-  --ink: #111111;
-  --ink-muted: #52525b;
-  --spidy-red: #c81e24;
-  --spidy-red-hover: #a6161b;
-  --border-subtle: #e4e2dc;
+  --bg-obsidian: #09090b;
+  --bg-elevated: #111114;
+  --bg-paper: #f6f4ef;
+  --ink-light: #f6f4ef;
+  --ink-muted: #a1a1aa;
+  --accent-crimson: #dc2626;
+  --accent-glow: rgba(220, 38, 38, 0.28);
+  --border-dark: rgba(255, 255, 255, 0.1);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-paper);
-  color: var(--ink);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-light);
 }
 
 body {
-  background-color: var(--bg-paper);
-  color: var(--ink);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-light);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -29,8 +30,18 @@ body {
   letter-spacing: 0.02em;
 }
 
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
 .font-mono-label {
   font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Subtle architectural dot grid */
+.bg-architectural-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 @keyframes marquee-left {
@@ -52,11 +63,11 @@ body {
 }
 
 .animate-marquee-left {
-  animation: marquee-left 28s linear infinite;
+  animation: marquee-left 30s linear infinite;
 }
 
 .animate-marquee-right {
-  animation: marquee-right 28s linear infinite;
+  animation: marquee-right 30s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

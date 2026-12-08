@@ -4,23 +4,23 @@ import { PERSONAL_BRAND, PROJECTS } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#e4e2dc] bg-[#111111] py-10 text-white">
+    <footer className="border-t border-white/10 bg-[#050507] py-10 text-white">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
         <div>
-          <Link href="/" className="font-display text-2xl tracking-wide text-white">
+          <Link href="/" className="font-display text-2xl tracking-wide text-[#f6f4ef]">
             {PERSONAL_BRAND.name.toUpperCase()}
           </Link>
-          <p className="mt-1 font-mono-label text-[11px] tracking-wider text-zinc-400">
+          <p className="mt-1 font-mono-label text-[11px] tracking-wider text-zinc-500">
             {PERSONAL_BRAND.positioning}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 font-mono-label text-[11px] tracking-wider text-zinc-300">
+        <div className="flex flex-wrap items-center gap-5 font-mono-label text-[11px] tracking-wider text-zinc-400">
           {PROJECTS.map((p) => (
             <Link
               key={p.id}
               href={`/projects/${p.slug}`}
-              className="transition-colors hover:text-[#c81e24]"
+              className="transition-colors hover:text-[#dc2626]"
             >
               {p.name.toUpperCase()}
             </Link>

@@ -6,137 +6,142 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
-import { StandingHeroIllustration } from "./SpiderIllustrations";
 
 export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative border-b border-[#e4e2dc] bg-white py-16 sm:py-24"
+      className="relative border-b border-white/10 bg-[#09090b] py-20 text-[#f6f4ef] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-10 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono-label text-xs font-bold tracking-[0.2em] text-[#c81e24] uppercase">
-              FEATURED WORKS · SELECTED FOUR
+            <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#dc2626] uppercase">
+              CHAPTER IV · SELECTED WORKS
             </p>
-            <h2 className="font-display mt-2 text-4xl tracking-tight text-[#111111] uppercase sm:text-5xl lg:text-6xl">
-              PROJECTS.
+            <h2 className="font-display mt-2 text-5xl tracking-tight text-[#f6f4ef] uppercase sm:text-6xl lg:text-7xl">
+              THE FOUR VENTURES.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#52525b]">
-            Four live digital products and platforms across SaaS, AI workflows,
-            digital commerce, real estate media, and growth strategy.
+          <p className="font-editorial max-w-md text-xl italic text-zinc-400">
+            Four real-world platforms—each a chapter in building, positioning,
+            and shipping digital products.
           </p>
         </div>
 
-        {/* Layout matching reference video: Standing Hero on left + 2x2 Project Grid */}
-        <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
-          <div className="hidden lg:col-span-3 lg:flex lg:justify-center">
-            <div className="sticky top-28 flex flex-col items-center">
-              <StandingHeroIllustration className="h-80 w-52" />
-              <span className="mt-4 font-mono-label text-[11px] font-semibold tracking-widest text-[#52525b] uppercase">
-                04 VERIFIED WORKS
-              </span>
-            </div>
-          </div>
-
-          <div className="grid gap-7 sm:grid-cols-2 lg:col-span-9">
-            {PROJECTS.map((project, idx) => (
+        {/* Editorial Storytelling Project Chapters */}
+        <div className="mt-16 space-y-20">
+          {PROJECTS.map((project, idx) => {
+            const isEven = idx % 2 === 1;
+            return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#e4e2dc] bg-[#f8f7f4] transition-all duration-300 hover:-translate-y-1 hover:border-[#111111]/40 hover:shadow-[0_20px_40px_-20px_rgba(17,17,17,0.18)]"
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.55 }}
+                className="grid items-center gap-10 rounded-3xl border border-white/10 bg-[#111114] p-6 sm:p-10 lg:grid-cols-12"
               >
-                {/* Live Website Screenshot */}
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="relative block aspect-[16/10] w-full overflow-hidden border-b border-[#e4e2dc] bg-[#111111]"
+                {/* Live Website Browser Frame */}
+                <div
+                  className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"}`}
                 >
-                  <Image
-                    src={project.screenshot}
-                    alt={`${project.name} live website preview`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-[#111111]/85 px-3 py-1 backdrop-blur-xs">
-                    <span className="font-mono-label text-[11px] font-bold text-[#c81e24]">
-                      {project.number}
-                    </span>
-                    <span className="font-mono-label text-[10px] font-medium text-white">
-                      {project.displayUrl}
-                    </span>
-                  </div>
-                </Link>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="group block overflow-hidden rounded-2xl border border-white/15 bg-[#09090b] shadow-2xl"
+                  >
+                    <div className="flex items-center justify-between border-b border-white/10 bg-[#18181b] px-4 py-2.5">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#dc2626]" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
+                      </div>
+                      <span className="font-mono-label text-[11px] text-zinc-400">
+                        {project.displayUrl}
+                      </span>
+                      <span className="font-mono-label text-[10px] font-bold text-[#dc2626]">
+                        {project.number}
+                      </span>
+                    </div>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <Image
+                        src={project.screenshot}
+                        alt={`${project.name} live website preview`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 55vw"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </Link>
+                </div>
 
-                {/* Card Body */}
-                <div className="flex flex-1 flex-col p-6">
-                  {/* Logo + Title */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[#e4e2dc] bg-white p-1">
-                        <Image
-                          src={project.logo}
-                          alt={`${project.name} logo`}
-                          fill
-                          sizes="40px"
-                          className="object-contain p-0.5"
-                        />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold tracking-tight text-[#111111] uppercase">
-                          {project.name}
-                        </h3>
-                        <p className="font-mono-label text-[10px] font-semibold tracking-wider text-[#c81e24] uppercase">
-                          {project.category}
-                        </p>
-                      </div>
+                {/* Story & Contribution */}
+                <div
+                  className={`lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2"}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white p-1">
+                      <Image
+                        src={project.logo}
+                        alt={`${project.name} logo`}
+                        fill
+                        sizes="44px"
+                        className="object-contain p-0.5"
+                      />
+                    </div>
+                    <div>
+                      <p className="font-mono-label text-[10px] font-bold tracking-[0.2em] text-[#dc2626] uppercase">
+                        {project.chapterLabel}
+                      </p>
+                      <h3 className="font-display text-3xl tracking-wide text-[#f6f4ef] uppercase">
+                        {project.name}
+                      </h3>
                     </div>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#3f3f46]">
+                  <p className="font-editorial mt-5 text-xl italic leading-snug text-zinc-200">
+                    {project.storyNarrative}
+                  </p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
                     {project.shortDescription}
                   </p>
 
                   {project.brandNote && (
-                    <p className="mt-3 rounded-md border border-[#c81e24]/25 bg-[#c81e24]/5 px-3 py-2 text-xs leading-relaxed text-[#7f1d1d]">
+                    <p className="mt-4 rounded-xl border border-[#dc2626]/30 bg-[#dc2626]/10 px-3.5 py-2.5 text-xs leading-relaxed text-red-200">
                       {project.brandNote}
                     </p>
                   )}
 
-                  {/* My Involvement Tags */}
-                  <div className="mt-4">
-                    <p className="font-mono-label text-[10px] font-bold tracking-widest text-[#52525b] uppercase">
+                  {/* Involvement */}
+                  <div className="mt-5">
+                    <p className="font-mono-label text-[10px] font-bold tracking-[0.2em] text-zinc-500 uppercase">
                       MY INVOLVEMENT
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {project.involvement.slice(0, 4).map((role) => (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {project.involvement.slice(0, 5).map((role) => (
                         <span
                           key={role}
-                          className="rounded bg-white px-2.5 py-1 text-[11px] font-medium text-[#111111] ring-1 ring-[#e4e2dc]"
+                          className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-zinc-200"
                         >
                           {role}
                         </span>
                       ))}
-                      {project.involvement.length > 4 && (
-                        <span className="rounded bg-[#111111]/5 px-2.5 py-1 text-[11px] font-medium text-[#52525b]">
-                          +{project.involvement.length - 4} more
+                      {project.involvement.length > 5 && (
+                        <span className="rounded-md border border-white/10 bg-white/[0.02] px-2.5 py-1 text-[11px] text-zinc-400">
+                          +{project.involvement.length - 5} more
                         </span>
                       )}
                     </div>
                   </div>
 
-                  {/* Verified Tech */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  {/* Tech */}
+                  <div className="mt-4 flex flex-wrap gap-2">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="font-mono-label text-[10px] font-semibold tracking-wide text-[#52525b] uppercase"
+                        className="font-mono-label text-[10px] font-semibold tracking-wider text-zinc-400 uppercase"
                       >
                         • {tech}
                       </span>
@@ -144,20 +149,20 @@ export default function ProjectsSection() {
                   </div>
 
                   {/* Actions */}
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#e4e2dc] pt-4">
+                  <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 font-mono-label text-xs font-bold tracking-wider text-[#111111] uppercase transition-colors hover:text-[#c81e24]"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#dc2626] px-4 py-2.5 font-mono-label text-[11px] font-bold tracking-wider text-white uppercase transition-colors hover:bg-[#b91c1c]"
                     >
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                      CASE STUDY
+                      READ CASE STUDY
                     </Link>
 
                     <a
                       href={project.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md bg-[#111111] px-3.5 py-2 font-mono-label text-[11px] font-bold tracking-wider text-white uppercase transition-colors hover:bg-[#c81e24]"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono-label text-[11px] font-bold tracking-wider text-[#f6f4ef] uppercase transition-colors hover:border-white/40 hover:bg-white/10"
                     >
                       VISIT SITE
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -165,8 +170,8 @@ export default function ProjectsSection() {
                   </div>
                 </div>
               </motion.article>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

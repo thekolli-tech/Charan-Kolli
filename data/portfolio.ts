@@ -5,11 +5,13 @@ export interface ProjectItem {
   name: string;
   tagline: string;
   category: string;
+  chapterLabel: string;
   website: string;
   displayUrl: string;
   logo: string;
   screenshot: string;
   shortDescription: string;
+  storyNarrative: string;
   fullOverview: string;
   involvement: string[];
   technologies: string[];
@@ -28,6 +30,7 @@ export interface SkillCategory {
 
 export interface JourneyItem {
   phase: string;
+  chapter: string;
   title: string;
   focus: string;
   description: string;
@@ -43,14 +46,15 @@ export interface ExperienceItem {
 export const PERSONAL_BRAND = {
   name: "Charan Teja Kolli",
   shortName: "CHARAN.",
+  monogram: "CTK",
   firstName: "CHARAN TEJA",
-  lastName: "KOLLI.",
-  eyebrow: "ENTREPRENEUR · TECH ENTHUSIAST · PRODUCT BUILDER",
+  lastName: "KOLLI",
+  eyebrow: "ENTREPRENEUR · TECHNOLOGY ENTHUSIAST · PRODUCT BUILDER",
   positioning: "Entrepreneur | Technology Enthusiast | Product Builder",
-  email: "contact@charantejakolli.com",
-  linkedin: "https://www.linkedin.com/in/charantejakolli",
-  github: "https://github.com/charantejakolli",
   resumeUrl: "/resume/Charan-Teja-Kolli-Resume.pdf",
+  heroHeadline: "TURNING IDEAS INTO LIVING DIGITAL PRODUCTS.",
+  heroSubheadline:
+    "I build at the intersection of software engineering, artificial intelligence, digital growth, and business strategy—taking products from first spark to market execution.",
   introParagraphs: [
     "I'm Charan Teja Kolli, an entrepreneur and technology-focused product builder passionate about creating digital products, developing innovative solutions and building businesses.",
     "My interests span software engineering, artificial intelligence, digital growth, branding and business strategy. I believe in turning ideas into meaningful products through experimentation, technology and execution.",
@@ -76,12 +80,12 @@ export const PERSONAL_BRAND = {
 };
 
 export const MARQUEE_ITEMS = [
-  "PRODUCT BUILDER",
+  "PRODUCT STRATEGY",
   "AI INTEGRATION",
   "SAAS ARCHITECTURE",
   "DIGITAL GROWTH",
-  "FULL STACK DEVELOPMENT",
-  "BRAND STRATEGY",
+  "FULL-STACK ENGINEERING",
+  "BRAND POSITIONING",
   "BUSINESS EXECUTION",
 ];
 
@@ -142,12 +146,15 @@ export const PROJECTS: ProjectItem[] = [
     name: "Genemax IT Solutions",
     tagline: "IT Services, AI & Digital Transformation",
     category: "Digital Growth & Brand Strategy",
+    chapterLabel: "CHAPTER I · MARKET & GROWTH",
     website: "https://genemaxit.com",
     displayUrl: "genemaxit.com",
     logo: "/projects/genemax-logo.png",
     screenshot: "/projects/genemax-screenshot.png",
     shortDescription:
       "A technology company working across software solutions, digital transformation, IT consulting, cybersecurity, and business technology services.",
+    storyNarrative:
+      "Technology only creates value when the market understands it. At Genemax IT Solutions, the challenge was translating deep IT, AI, and BPO capabilities into clear brand positioning, high-intent Meta campaigns, and consistent client acquisition.",
     fullOverview:
       "Genemax IT Solutions Pvt. Ltd. is a Bengaluru-based IT, AI, and BPO services company helping startups, SMEs, and enterprises streamline operations, build scalable web and software platforms, and adopt security-first digital transformation.",
     involvement: [
@@ -194,12 +201,15 @@ export const PROJECTS: ProjectItem[] = [
     name: "GSIGN",
     tagline: "AI-Powered Electronic Signature & Agreement SaaS",
     category: "SaaS Product & Full-Stack Engineering",
+    chapterLabel: "CHAPTER II · SAAS ARCHITECTURE",
     website: "https://gsign.in",
     displayUrl: "gsign.in",
     logo: "/projects/gsign-logo.png",
     screenshot: "/projects/gsign-screenshot.png",
     shortDescription:
       "An electronic signature SaaS platform designed to simplify digital document workflows, AI-assisted agreement drafting, templates, and online signing.",
+    storyNarrative:
+      "Digital agreements shouldn't feel fragmented across separate drafting, signing, and storage tools. GSIGN was architected from concept to full-stack execution as a unified SaaS platform—combining AI agreement creation, multi-modal signing, and subscription billing.",
     fullOverview:
       "GSIGN (powered by Genemax IT Solution Pvt. Ltd.) is an enterprise digital agreement and electronic signature SaaS platform featuring INK AI Agreement Creator, reusable templates, Electronic Signature, Aadhaar eSign, Digital Signature (DSC), Smart Document Scan, and an encrypted Document Vault.",
     brandNote:
@@ -250,12 +260,15 @@ export const PROJECTS: ProjectItem[] = [
     name: "PaperPuff",
     tagline: "Instant-Delivery Digital Resource & Bundle Storefront",
     category: "Digital Commerce & Product Execution",
+    chapterLabel: "CHAPTER III · INSTANT COMMERCE",
     website: "https://paperpuff.shop",
     displayUrl: "paperpuff.shop",
     logo: "/projects/paperpuff-logo.jpg",
     screenshot: "/projects/paperpuff-screenshot.png",
     shortDescription:
       "An instant-unlock digital storefront ('A little puff of knowledge') offering curated AI prompt vaults, marketing templates, and creator bundles via zero-login Razorpay checkout.",
+    storyNarrative:
+      "Every extra login screen costs a digital buyer. PaperPuff was designed around radical simplicity—a tactile 'Digital Sketchbook' storefront where creators pick a curated bundle, pay in seconds via Razorpay, and unlock their PDF immediately.",
     fullOverview:
       "PaperPuff is a direct-to-consumer digital resource storefront built around a tactile 'Digital Sketchbook' aesthetic. It curates 12 digital bundles across AI & Prompts, Marketing & Data, Videos & Animation, and Software—allowing buyers to pay once via Razorpay (UPI, GPay, PhonePe, Paytm, or cards) without account creation and unlock instant PDF downloads.",
     involvement: [
@@ -293,12 +306,15 @@ export const PROJECTS: ProjectItem[] = [
     name: "Property Studio",
     tagline: "Data-Masked Real Estate Media & Community Platform",
     category: "Web Platform & Pre-Launch Architecture",
+    chapterLabel: "CHAPTER IV · PLATFORM EXECUTION",
     website: "https://propertystudio.org",
     displayUrl: "propertystudio.org",
     logo: "/projects/propertystudio-logo.svg",
     screenshot: "/projects/propertystudio-screenshot.png",
     shortDescription:
       "A real estate media and community platform presented by Swamy Reddy Javidi, designed as a data-masked, spam-free global property discovery ecosystem.",
+    storyNarrative:
+      "Property discovery is often noisy and spam-heavy. For Property Studio—founded and presented by Swamy Reddy Javidi—the focus was crafting an interactive pre-launch web experience and role-based WhatsApp onboarding flow for Buyers, Developers, and Realtors.",
     fullOverview:
       "Property Studio (by Swamy Reddy Javidi) unifies real estate visual stories, market trends, and an upcoming Unbiased Micro-Market Valuation Matrix inside a data-masked, spam-free portal with role-based pre-launch access for Buyers, Developers, and Realtors.",
     involvement: [
@@ -333,32 +349,36 @@ export const PROJECTS: ProjectItem[] = [
 
 export const JOURNEY_STEPS: JourneyItem[] = [
   {
-    phase: "01 · FOUNDATION",
+    phase: "CHAPTER 01",
+    chapter: "THE SPARK & FOUNDATION",
     title: "Software Engineering & Web Systems",
     focus: "React, TypeScript, Node.js, NestJS & PostgreSQL",
     description:
-      "Built a strong technical foundation in full-stack JavaScript/TypeScript engineering—designing clean interfaces, APIs, and relational data models that turn concepts into working software.",
+      "Started by mastering the craft of building real software—designing clean interfaces, resilient APIs, and relational data models that turn raw concepts into working products.",
   },
   {
-    phase: "02 · GROWTH",
+    phase: "CHAPTER 02",
+    chapter: "THE MARKET REALITY",
     title: "Digital Marketing, Meta Ads & Brand Strategy",
     focus: "Acquisition, Positioning & Client Communication",
     description:
-      "Expanded beyond code into real-world market execution—running Meta advertising campaigns, managing social channels, crafting brand creatives, and building lead generation pipelines.",
+      "Learned that great engineering needs distribution. Stepped into Meta advertising, SEO, brand creative development, and lead generation to connect products with real customers.",
   },
   {
-    phase: "03 · PRODUCT",
+    phase: "CHAPTER 03",
+    chapter: "THE CONVERGENCE",
     title: "SaaS Architecture & AI Integration",
     focus: "End-to-End Product Ownership",
     description:
-      "Combined engineering, UX, AI-assisted workflows, and payment systems to architect and ship complete SaaS and digital commerce products from zero to launch.",
+      "Merged full-stack engineering, AI-assisted workflows, UX design, and payment systems to architect complete SaaS and instant-commerce platforms from zero to launch.",
   },
   {
-    phase: "04 · VENTURES",
+    phase: "CHAPTER 04",
+    chapter: "THE DIRECTION",
     title: "Entrepreneurial Execution",
-    focus: "Building Practical Business Solutions",
+    focus: "Experimentation, Technology & Execution",
     description:
-      "Applying technology, experimentation, and business strategy together to launch products, collaborate with founders, and solve practical problems.",
+      "Focused on shipping meaningful digital products, collaborating with founders, and building technology-driven businesses that solve real operational problems.",
   },
 ];
 

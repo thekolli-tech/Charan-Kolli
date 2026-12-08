@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Anton, Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PERSONAL_BRAND } from "@/data/portfolio";
 
@@ -7,6 +7,14 @@ const anton = Anton({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -22,7 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://charantejakolli.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://charan-kolli.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,7 +39,7 @@ export const metadata: Metadata = {
     template: `%s | ${PERSONAL_BRAND.name}`,
   },
   description:
-    "Personal portfolio of Charan Teja Kolli — Entrepreneur, Technology Enthusiast, and Product Builder showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
+    "Storytelling portfolio of Charan Teja Kolli — Entrepreneur, Technology Enthusiast, and Product Builder showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
   keywords: [
     "Charan Teja Kolli",
     "Entrepreneur",
@@ -89,9 +97,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${anton.variable} ${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#f8f7f4] text-[#111111] selection:bg-[#c81e24] selection:text-white">
+      <body className="min-h-screen bg-[#09090b] text-[#f6f4ef] selection:bg-[#dc2626] selection:text-white">
         {children}
       </body>
     </html>
