@@ -49,8 +49,8 @@ export const PERSONAL_BRAND = {
   monogram: "CTK",
   firstName: "CHARAN TEJA",
   lastName: "KOLLI",
-  eyebrow: "ENTREPRENEUR · TECHNOLOGY ENTHUSIAST · PRODUCT BUILDER",
-  positioning: "Entrepreneur | Technology Enthusiast | Product Builder",
+  eyebrow: "FULL-STACK AI ENGINEER",
+  positioning: "Full-Stack AI Engineer",
   resumeUrl: "/resume/Charan-Teja-Kolli-Resume.pdf",
   heroHeadline: "TURNING IDEAS INTO LIVING DIGITAL PRODUCTS.",
   heroSubheadline:

@@ -39,10 +39,10 @@ export const metadata: Metadata = {
     template: `%s | ${PERSONAL_BRAND.name}`,
   },
   description:
-    "Storytelling portfolio of Charan Teja Kolli — Entrepreneur, Technology Enthusiast, and Product Builder showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
+    "Storytelling portfolio of Charan Teja Kolli — Full-Stack AI Engineer showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
   keywords: [
     "Charan Teja Kolli",
-    "Entrepreneur",
+    "Full-Stack AI Engineer",
     "Product Builder",
     "SaaS Product Development",
     "React",
