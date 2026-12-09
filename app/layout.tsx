@@ -1,22 +1,7 @@
 import type { Metadata } from "next";
-import { Anton, Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PERSONAL_BRAND } from "@/data/portfolio";
-
-const anton = Anton({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -39,19 +24,18 @@ export const metadata: Metadata = {
     template: `%s | ${PERSONAL_BRAND.name}`,
   },
   description:
-    "Cosmic architectural portfolio of Charan Teja Kolli — Full-Stack AI Engineer showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
+    "Personal portfolio of Charan Teja Kolli — Full-Stack AI Engineer building digital products, SaaS platforms, AI workflows, and growth systems.",
   keywords: [
     "Charan Teja Kolli",
     "Full-Stack AI Engineer",
-    "Product Builder",
+    "Software Development",
+    "AI Integration",
     "SaaS Product Development",
     "React",
     "TypeScript",
     "Node.js",
     "NestJS",
     "PostgreSQL",
-    "AI Integration",
-    "Digital Marketing",
     "GSIGN",
     "Genemax IT Solutions",
     "PaperPuff",
@@ -66,7 +50,7 @@ export const metadata: Metadata = {
     siteName: PERSONAL_BRAND.name,
     title: `${PERSONAL_BRAND.name} — ${PERSONAL_BRAND.positioning}`,
     description:
-      "Full-Stack AI Engineer creating digital products, SaaS platforms, AI workflows, and growth systems.",
+      "Full-Stack AI Engineer building digital products, SaaS platforms, AI workflows, and growth systems.",
     images: [
       {
         url: "/projects/gsign-screenshot.png",
@@ -80,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${PERSONAL_BRAND.name} — ${PERSONAL_BRAND.positioning}`,
     description:
-      "Full-Stack AI Engineer creating digital products, SaaS platforms, and growth systems.",
+      "Full-Stack AI Engineer building digital products, SaaS platforms, and growth systems.",
     images: ["/projects/gsign-screenshot.png"],
   },
   robots: {
@@ -97,9 +81,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${cormorant.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#050711] text-[#f8f5ee] selection:bg-[#e5b94c] selection:text-[#050711]">
+      <body className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-[#3b82f6] selection:text-white">
         {children}
       </body>
     </html>
