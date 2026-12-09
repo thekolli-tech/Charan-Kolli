@@ -6,7 +6,6 @@ import { Send, CheckCircle2, AlertCircle, Download } from "lucide-react";
 import { PERSONAL_BRAND } from "@/data/portfolio";
 import MagneticButton from "./MagneticButton";
 import { VerticalIris } from "./ScrollAnimations";
-import { SudarshanaChakra } from "./VishnuMotifs";
 
 export default function ContactSection() {
   const prefersReduced = useReducedMotion();
@@ -49,41 +48,31 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-cosmic-grid relative overflow-hidden bg-[#050711] py-20 text-[#f8f5ee] sm:py-28"
+      className="relative z-10 bg-[#050711]/85 py-24 text-[#f8f5ee] backdrop-blur-md sm:py-36"
     >
-      {/* Subtle rotating Sudarshana Chakra halo behind the Portal */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 opacity-15"
-      >
-        <div className="animate-chakra-spin h-full w-full">
-          <SudarshanaChakra className="h-full w-full" />
-        </div>
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, scale: 0.94 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#e5b94c] uppercase">
-            EPILOGUE · VAIKUNTHA PORTAL
+          <p className="font-mono-label text-xs font-bold tracking-[0.28em] text-[#e5b94c] uppercase">
+            06 · VAIKUNTHA PORTAL
           </p>
-          <h2 className="font-display mt-2 text-5xl tracking-tight text-[#f8f5ee] uppercase sm:text-6xl lg:text-7xl">
+          <h2 className="font-display mt-3 text-5xl tracking-tight text-[#f8f5ee] uppercase sm:text-7xl">
             INITIATE A CONVERSATION.
           </h2>
-          <p className="font-editorial mx-auto mt-3 max-w-xl text-xl italic text-[#38bdf8]">
+          <p className="font-editorial mx-auto mt-3 max-w-xl text-2xl italic text-[#38bdf8]">
             &ldquo;Every enduring system begins with a clear intention.&rdquo;
           </p>
         </motion.div>
 
-        <VerticalIris delay={0.08} className="mt-12">
+        <VerticalIris delay={0.08} className="mt-14">
           <form
             onSubmit={handleSubmit}
-            className="rounded-3xl border border-[#e5b94c]/30 bg-[#0b1022]/95 p-6 shadow-2xl backdrop-blur-xl sm:p-10"
+            className="rounded-2xl border border-[#e5b94c]/30 bg-[#0b1022]/90 p-6 shadow-2xl backdrop-blur-xl sm:p-10"
             noValidate
           >
             <div className="grid gap-5 sm:grid-cols-2">
@@ -103,7 +92,7 @@ export default function ContactSection() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Charan Teja"
-                  className="mt-2 w-full rounded-xl border border-white/15 bg-[#050711] px-4 py-3 text-sm text-[#f8f5ee] placeholder:text-slate-600 transition-colors focus:border-[#e5b94c] focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-white/15 bg-[#050711] px-4 py-3 text-sm text-[#f8f5ee] placeholder:text-slate-600 transition-colors focus:border-[#e5b94c] focus:outline-none"
                 />
               </div>
 
@@ -122,7 +111,7 @@ export default function ContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-2 w-full rounded-xl border border-white/15 bg-[#050711] px-4 py-3 text-sm text-[#f8f5ee] placeholder:text-slate-600 transition-colors focus:border-[#e5b94c] focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-white/15 bg-[#050711] px-4 py-3 text-sm text-[#f8f5ee] placeholder:text-slate-600 transition-colors focus:border-[#e5b94c] focus:outline-none"
                 />
               </div>
             </div>
@@ -143,7 +132,7 @@ export default function ContactSection() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share your product idea, SaaS challenge, or collaboration goal."
-                className="mt-2 w-full resize-y rounded-xl border border-white/15 bg-[#050711] px-4 py-3 text-sm text-[#f8f5ee] placeholder:text-slate-600 transition-colors focus:border-[#e5b94c] focus:outline-none"
+                className="mt-2 w-full resize-y rounded-lg border border-white/15 bg-[#050711] px-4 py-3 text-sm text-[#f8f5ee] placeholder:text-slate-600 transition-colors focus:border-[#e5b94c] focus:outline-none"
               />
             </div>
 
@@ -152,7 +141,7 @@ export default function ContactSection() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 role="status"
-                className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
+                className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
               >
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{feedback}</span>
@@ -164,7 +153,7 @@ export default function ContactSection() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 role="alert"
-                className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                className="mt-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
               >
                 <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{feedback}</span>
@@ -176,7 +165,7 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#e5b94c] px-6 py-4 font-mono-label text-xs font-bold tracking-widest text-[#050711] uppercase shadow-[0_10px_28px_-10px_rgba(229,185,76,0.55)] transition-all hover:bg-[#facc15] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#e5b94c] px-6 py-4 font-mono-label text-xs font-bold tracking-widest text-[#050711] uppercase shadow-[0_10px_28px_-10px_rgba(229,185,76,0.55)] transition-all hover:bg-[#fde68a] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   {status === "submitting" ? "SENDING..." : "SEND MESSAGE"}
@@ -187,7 +176,7 @@ export default function ContactSection() {
                 <a
                   href={PERSONAL_BRAND.resumeUrl}
                   download
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#38bdf8]/35 bg-white/5 px-6 py-4 font-mono-label text-xs font-bold tracking-widest text-[#f8f5ee] uppercase transition-colors hover:border-[#e5b94c] hover:bg-white/10 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#38bdf8]/40 bg-white/5 px-6 py-4 font-mono-label text-xs font-bold tracking-widest text-[#f8f5ee] uppercase transition-colors hover:border-[#e5b94c] hover:bg-white/10 sm:w-auto"
                 >
                   <Download className="h-4 w-4 text-[#38bdf8]" aria-hidden="true" />
                   RESUME PDF

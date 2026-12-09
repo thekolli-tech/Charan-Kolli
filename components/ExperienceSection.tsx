@@ -12,62 +12,53 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-b border-[#e5b94c]/25 bg-[#f8f5ee] py-20 text-[#090d1a] sm:py-28"
+      className="relative z-10 border-b border-[#e5b94c]/20 bg-[#050711]/75 py-24 backdrop-blur-sm sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SkewRise className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono-label text-xs font-bold tracking-[0.22em] text-[#b91c1c] uppercase">
-              CHAPTER V · DHARMA OF EXECUTION
+            <p className="font-mono-label text-xs font-bold tracking-[0.28em] text-[#38bdf8] uppercase">
+              05 · DHARMA OF EXECUTION
             </p>
-            <h2 className="font-display mt-2 text-4xl tracking-tight text-[#090d1a] uppercase sm:text-5xl lg:text-6xl">
+            <h2 className="font-display mt-2 text-5xl text-[#f8f5ee] uppercase sm:text-6xl lg:text-7xl">
               EXPERIENCE.
             </h2>
           </div>
-          <p className="font-editorial max-w-md text-xl italic text-slate-600">
+          <p className="font-editorial max-w-md text-xl italic text-slate-300">
             Applied ownership across SaaS engineering, digital marketing, and
-            independent web product launches.
+            independent product launches.
           </p>
         </SkewRise>
 
-        {/* Structured Precision Timeline */}
-        <div className="relative mt-12 space-y-6 border-l-2 border-[#e5b94c]/50 pl-6 sm:pl-8">
+        <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
           {EXPERIENCE_ITEMS.map((item, idx) => (
             <motion.article
               key={item.role + item.organization}
-              initial={prefersReduced ? false : { opacity: 0, x: 48 }}
+              initial={prefersReduced ? false : { opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{
-                duration: 0.5,
+                duration: 0.55,
                 delay: idx * 0.08,
                 ease: MOTION_EASE.precision,
               }}
-              className="relative rounded-3xl border border-[#e5b94c]/30 bg-white p-6 shadow-2xs transition-all hover:border-[#e5b94c] sm:p-8"
+              className="grid gap-6 py-10 lg:grid-cols-12"
             >
-              {/* Sacred Gold & Vermilion Timeline Node */}
-              <span
-                aria-hidden="true"
-                className="absolute top-8 -left-[33px] h-3.5 w-3.5 rotate-45 border-2 border-[#050711] bg-[#e5b94c] sm:-left-[41px]"
-              />
-
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <div>
-                  <h3 className="text-xl font-bold text-[#090d1a]">
-                    {item.role}
-                  </h3>
-                  <p className="font-mono-label mt-1 text-xs font-semibold tracking-wider text-[#b91c1c] uppercase">
-                    {item.organization}
-                  </p>
-                </div>
-                <span className="w-fit rounded-full border border-[#e5b94c]/45 bg-[#f8f5ee] px-3.5 py-1 font-mono-label text-[11px] font-semibold text-[#090d1a]">
-                  {item.scope}
+              <div className="lg:col-span-5">
+                <span className="font-mono-label text-[10px] font-bold tracking-[0.22em] text-[#e5b94c] uppercase">
+                  0{idx + 1} · {item.scope}
                 </span>
+                <h3 className="font-display mt-2 text-3xl text-[#f8f5ee] uppercase">
+                  {item.role}
+                </h3>
+                <p className="font-mono-label mt-1 text-xs font-semibold text-[#38bdf8]">
+                  {item.organization}
+                </p>
               </div>
 
-              <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-slate-700">
+              <ul className="space-y-3 text-sm leading-relaxed text-slate-300 lg:col-span-7">
                 {item.highlights.map((hl) => (
-                  <li key={hl} className="flex items-start gap-2.5">
+                  <li key={hl} className="flex items-start gap-3">
                     <span
                       className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e5b94c]"
                       aria-hidden="true"

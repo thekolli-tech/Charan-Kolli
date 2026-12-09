@@ -1,4 +1,5 @@
 import React from "react";
+import VishnuWebGL from "@/components/VishnuWebGL";
 import StoryProgress from "@/components/StoryProgress";
 import StoryChapterRail from "@/components/StoryChapterRail";
 import PersonalAura from "@/components/PersonalAura";
@@ -15,12 +16,13 @@ import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col">
+      <VishnuWebGL />
       <StoryProgress />
       <StoryChapterRail />
       <PersonalAura />
       <Navbar />
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <Hero />
         <CrossedMarquee />
         <AboutSection />
