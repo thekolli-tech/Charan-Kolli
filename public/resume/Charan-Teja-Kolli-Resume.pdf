@@ -2,7 +2,7 @@
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
 2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
-4 0 obj << /Length 2166 >> stream
+4 0 obj << /Length 2169 >> stream
 BT /F2 20 Tf 50 750 Td (CHARAN TEJA KOLLI) Tj ET
 BT /F1 11 Tf 50 730 Td (Full-Stack AI Engineer) Tj ET
 BT /F2 12 Tf 50 696 Td (SUMMARY) Tj ET
@@ -23,8 +23,8 @@ BT /F1 9.5 Tf 50 446 Td (Product concept, architecture & planning, frontend/back
 BT /F1 9.5 Tf 50 433 Td (AI integration, payment integration, product branding & UX.) Tj ET
 BT /F2 10 Tf 50 408 Td (03. PaperPuff \(https://paperpuff.shop\) - Instant Digital Resource Storefront) Tj ET
 BT /F1 9.5 Tf 50 394 Td (Storefront positioning, 12-bundle catalog curation, zero-login Razorpay checkout & PDF delivery.) Tj ET
-BT /F2 10 Tf 50 369 Td (04. Property Studio \(https://propertystudio.org\) - Real Estate Media Platform) Tj ET
-BT /F1 9.5 Tf 50 355 Td (Pre-launch web platform implementation, role-based onboarding & WhatsApp lead capture.) Tj ET
+BT /F2 10 Tf 50 369 Td (04. Property Studio \(https://propertystudio.org\) - Web, Android & iOS Apps) Tj ET
+BT /F1 9.5 Tf 50 355 Td (Developed the web platform and Android & iOS mobile applications with role-based onboarding.) Tj ET
 endstream endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
@@ -35,9 +35,9 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000251 00000 n 
-0000002469 00000 n 
-0000002539 00000 n 
+0000002472 00000 n 
+0000002542 00000 n 
 trailer << /Size 7 /Root 1 0 R >>
 startxref
-2614
+2617
 %%EOF

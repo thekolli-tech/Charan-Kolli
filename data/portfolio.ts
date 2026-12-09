@@ -304,8 +304,8 @@ export const PROJECTS: ProjectItem[] = [
     number: "04",
     slug: "property-studio",
     name: "Property Studio",
-    tagline: "Data-Masked Real Estate Media & Community Platform",
-    category: "Web Platform & Pre-Launch Architecture",
+    tagline: "Real Estate Media & Community Platform (Web, Android & iOS)",
+    category: "Web, Android & iOS App Development",
     chapterLabel: "CHAPTER IV · PLATFORM EXECUTION",
     website: "https://propertystudio.org",
     displayUrl: "propertystudio.org",
@@ -318,21 +318,27 @@ export const PROJECTS: ProjectItem[] = [
     fullOverview:
       "Property Studio (by Swamy Reddy Javidi) unifies real estate visual stories, market trends, and an upcoming Unbiased Micro-Market Valuation Matrix inside a data-masked, spam-free portal with role-based pre-launch access for Buyers, Developers, and Realtors.",
     involvement: [
-      "Pre-launch web platform implementation",
+      "Web platform development",
+      "Android & iOS mobile app development",
       "Role-based onboarding flow (Buyer, Developer, Realtor)",
       "WhatsApp-integrated spam-free early access capture",
       "Interactive intro & responsive UI execution",
     ],
     technologies: [
       "Responsive Web UI",
+      "Android & iOS Mobile Apps",
       "WhatsApp Onboarding Flow",
-      "Interactive Intro Experience",
     ],
     platformContext:
       "Property Studio is founded and presented by Swamy Reddy Javidi as a real estate media and community platform.",
     personalContributionNote:
-      "Clearly distinguishing ownership from execution: Property Studio is founded and presented by Swamy Reddy Javidi; my verified contribution covers the web platform implementation, interactive intro experience, and role-based WhatsApp pre-launch registration flow.",
+      "Clearly distinguishing ownership from execution: Property Studio is founded and presented by Swamy Reddy Javidi; I developed both the Property Studio web platform and the Android & iOS mobile applications, including the interactive experience and role-based WhatsApp onboarding flow.",
     highlights: [
+      {
+        label: "Web, Android & iOS Delivery",
+        detail:
+          "Developed both the Property Studio web platform and the Android & iOS mobile applications for unified cross-platform access.",
+      },
       {
         label: "Role-Based Pre-Launch Funnel",
         detail:
@@ -384,30 +390,12 @@ export const JOURNEY_STEPS: JourneyItem[] = [
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    role: "Solo Product Builder & Full-Stack Developer",
-    organization: "GSIGN (Built Single-Handedly for Genemax IT Solution Pvt. Ltd.)",
-    scope: "End-to-End SaaS Architecture, Engineering & AI Integration",
+    role: "Product Builder & Full-Stack Developer",
+    organization: "GSIGN (by Genemax IT Solution Pvt. Ltd.)",
+    scope: "SaaS Product Architecture, Engineering & AI Integration",
     highlights: [
-      "Single-handedly conceptualized, architected, and developed the entire GSign electronic signature & agreement SaaS platform for Genemax from scratch.",
-      "Built full-stack frontend/backend systems, INK AI document drafting, Razorpay GST billing, OTP/biometric signing, and SHA-256 audit vaults.",
-    ],
-  },
-  {
-    role: "Freelance Web Developer",
-    organization: "Property Studio (Freelance Work)",
-    scope: "Freelance · Pre-Launch Platform & WhatsApp Onboarding",
-    highlights: [
-      "Delivered as an independent freelance engagement—built the interactive pre-launch web platform for Property Studio.",
-      "Engineered role-based WhatsApp onboarding funnels for Buyers, Developers, and Realtors with data-masked, spam-free discovery.",
-    ],
-  },
-  {
-    role: "Developer",
-    organization: "PaperPuff",
-    scope: "Digital Commerce & Zero-Login Storefront",
-    highlights: [
-      "Developed PaperPuff—an instant-delivery digital resource storefront powered by zero-login Razorpay checkout.",
-      "Built the storefront UI, structured catalog & category flows, and integrated automated PDF fulfillment.",
+      "Led product concept, architecture planning, and full-stack frontend/backend development for an electronic signature SaaS platform.",
+      "Integrated AI-assisted document workflows, payment gateway billing, and cohesive product branding/UX.",
     ],
   },
   {
@@ -420,12 +408,21 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     ],
   },
   {
-    role: "Social Media Manager",
-    organization: "Mogili Media House, Hyderabad (First Role)",
-    scope: "First Job · Social Media Strategy & Content Growth",
+    role: "Developer",
+    organization: "PaperPuff",
+    scope: "Digital Commerce & Zero-Login Storefront",
     highlights: [
-      "Started career as Social Media Manager at Mogili Media House in Hyderabad, leading content calendars, daily publishing, and audience growth.",
-      "Planned creative campaigns, coordinated reels and brand creatives, and tracked engagement performance across client social channels.",
+      "Developed PaperPuff—an instant-delivery digital resource storefront powered by zero-login Razorpay checkout.",
+      "Built the storefront UI, structured catalog & category flows, and integrated automated PDF fulfillment.",
+    ],
+  },
+  {
+    role: "Web, Android & iOS App Developer",
+    organization: "Property Studio",
+    scope: "Web Platform & Mobile Apps (Android & iOS)",
+    highlights: [
+      "Developed both the Property Studio web platform and the Android & iOS mobile applications.",
+      "Built role-based onboarding flows for Buyers, Developers, and Realtors with WhatsApp integration and data-masked, spam-free discovery.",
     ],
   },
 ];
