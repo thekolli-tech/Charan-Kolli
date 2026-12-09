@@ -146,7 +146,7 @@ export function CircleOut({ children, delay = 0, className = "" }: AnimProps) {
           : { clipPath: "circle(8% at 50% 50%)", opacity: 0.35 }
       }
       whileInView={{ clipPath: "circle(150% at 50% 50%)", opacity: 1 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         duration: 0.8,
         delay,
@@ -207,12 +207,12 @@ export function CurtainWipe({ children, delay = 0, className = "" }: AnimProps) 
       initial={
         prefersReduced
           ? false
-          : { clipPath: "inset(0 100% 0 0)", opacity: 0.2 }
+          : { clipPath: "inset(0 85% 0 0)", opacity: 0.3 }
       }
       whileInView={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.75,
+        duration: 0.7,
         delay,
         ease: MOTION_EASE.ambition,
       }}
@@ -294,7 +294,7 @@ export function VerticalIris({ children, delay = 0, className = "" }: AnimProps)
           : { clipPath: "inset(28% 0% 28% 0% round 24px)", opacity: 0.25 }
       }
       whileInView={{ clipPath: "inset(0% 0% 0% 0% round 24px)", opacity: 1 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         duration: 0.75,
         delay,
