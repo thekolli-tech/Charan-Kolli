@@ -22,7 +22,7 @@ body {
   background-color: var(--bg-vaikuntha);
   color: var(--ink-light);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
