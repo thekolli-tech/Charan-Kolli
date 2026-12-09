@@ -384,12 +384,30 @@ export const JOURNEY_STEPS: JourneyItem[] = [
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    role: "Product Builder & Full-Stack Developer",
-    organization: "GSIGN (by Genemax IT Solution Pvt. Ltd.)",
-    scope: "SaaS Product Architecture, Engineering & AI Integration",
+    role: "Solo Product Builder & Full-Stack Developer",
+    organization: "GSIGN (Built Single-Handedly for Genemax IT Solution Pvt. Ltd.)",
+    scope: "End-to-End SaaS Architecture, Engineering & AI Integration",
     highlights: [
-      "Led product concept, architecture planning, and full-stack frontend/backend development for an electronic signature SaaS platform.",
-      "Integrated AI-assisted document workflows, payment gateway billing, and cohesive product branding/UX.",
+      "Single-handedly conceptualized, architected, and developed the entire GSign electronic signature & agreement SaaS platform for Genemax from scratch.",
+      "Built full-stack frontend/backend systems, INK AI document drafting, Razorpay GST billing, OTP/biometric signing, and SHA-256 audit vaults.",
+    ],
+  },
+  {
+    role: "Freelance Web Developer",
+    organization: "Property Studio (Freelance Work)",
+    scope: "Freelance · Pre-Launch Platform & WhatsApp Onboarding",
+    highlights: [
+      "Delivered as an independent freelance engagement—built the interactive pre-launch web platform for Property Studio.",
+      "Engineered role-based WhatsApp onboarding funnels for Buyers, Developers, and Realtors with data-masked, spam-free discovery.",
+    ],
+  },
+  {
+    role: "Developer",
+    organization: "PaperPuff",
+    scope: "Digital Commerce & Zero-Login Storefront",
+    highlights: [
+      "Developed PaperPuff—an instant-delivery digital resource storefront powered by zero-login Razorpay checkout.",
+      "Built the storefront UI, structured catalog & category flows, and integrated automated PDF fulfillment.",
     ],
   },
   {
@@ -402,12 +420,12 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     ],
   },
   {
-    role: "Creator & Product Execution",
-    organization: "PaperPuff & Independent Web Ventures",
-    scope: "Digital Commerce & Web Platform Delivery",
+    role: "Social Media Manager",
+    organization: "Mogili Media House, Hyderabad (First Role)",
+    scope: "First Job · Social Media Strategy & Content Growth",
     highlights: [
-      "Designed and launched PaperPuff—an instant-delivery digital resource storefront powered by zero-login Razorpay checkout.",
-      "Built the pre-launch web platform and role-based WhatsApp onboarding experience for Property Studio.",
+      "Started career as Social Media Manager at Mogili Media House in Hyderabad, leading content calendars, daily publishing, and audience growth.",
+      "Planned creative campaigns, coordinated reels and brand creatives, and tracked engagement performance across client social channels.",
     ],
   },
 ];
