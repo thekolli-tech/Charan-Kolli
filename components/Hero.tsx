@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PERSONAL_BRAND } from "@/data/portfolio";
 
 export default function Hero() {
@@ -41,15 +41,6 @@ export default function Hero() {
             >
               View Projects
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <a
-              href={PERSONAL_BRAND.resumeUrl}
-              download
-              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download Resume
             </a>
           </div>
         </motion.div>

@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Send, CheckCircle2, AlertCircle, Download } from "lucide-react";
-import { PERSONAL_BRAND } from "@/data/portfolio";
 
 export default function ContactSection() {
   const prefersReduced = useReducedMotion();
@@ -152,24 +151,15 @@ export default function ContactSection() {
             </div>
           )}
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-6">
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               {status === "submitting" ? "Sending..." : "Send Message"}
             </button>
-
-            <a
-              href={PERSONAL_BRAND.resumeUrl}
-              download
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Resume PDF
-            </a>
           </div>
         </motion.form>
       </div>

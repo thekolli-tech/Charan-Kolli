@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { PERSONAL_BRAND } from "@/data/portfolio";
 
 const NAV_LINKS = [
@@ -64,14 +64,6 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <a
-            href={PERSONAL_BRAND.resumeUrl}
-            download
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-[#09090b] transition-colors hover:bg-zinc-200"
-          >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            Resume
-          </a>
         </nav>
 
         <button
@@ -103,15 +95,6 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={PERSONAL_BRAND.resumeUrl}
-              download
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex w-fit items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#09090b]"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Download Resume
-            </a>
           </div>
         </nav>
       )}
