@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #09080b;
-  --bg-elevated: #121015;
-  --bg-parchment: #f7f2e7;
-  --bg-parchment-deep: #efe6d5;
-  --ink-dark: #161311;
-  --ink-light: #f7f2e7;
-  --gold-divine: #d4af37;
-  --gold-soft: #e6c97a;
-  --vermilion-seal: #b91c1c;
+  --bg-vaikuntha: #050711;
+  --bg-sanctum: #0b1022;
+  --bg-ivory: #f8f5ee;
+  --ink-light: #f8f5ee;
+  --ink-dark: #090d1a;
+  --gold-pitambara: #e5b94c;
+  --cyan-neelamegha: #38bdf8;
+  --crimson-padma: #e11d48;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-vaikuntha);
   color: var(--ink-light);
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-vaikuntha);
   color: var(--ink-light);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
@@ -40,22 +39,13 @@ body {
   font-family: var(--font-mono), ui-monospace, monospace;
 }
 
-/* Sacred architectural dot & filigree grid */
-.bg-sacred-grid {
-  background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Book spine gutter shadow for two-page spreads */
-.book-gutter {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(22, 19, 17, 0.06) 46%,
-    rgba(22, 19, 17, 0.14) 50%,
-    rgba(22, 19, 17, 0.06) 54%,
-    transparent 100%
-  );
+/* Cosmic Vaikuntha starlight & sacred coordinate grid */
+.bg-cosmic-grid {
+  background-image:
+    radial-gradient(rgba(229, 185, 76, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 34px 34px, 68px 68px;
+  background-position: 0 0, 17px 17px;
 }
 
 @keyframes marquee-left {
@@ -76,6 +66,15 @@ body {
   }
 }
 
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .animate-marquee-left {
   animation: marquee-left 32s linear infinite;
 }
@@ -84,12 +83,17 @@ body {
   animation: marquee-right 32s linear infinite;
 }
 
+.animate-chakra-spin {
+  animation: spin-slow 48s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-chakra-spin {
     animation: none;
   }
 }

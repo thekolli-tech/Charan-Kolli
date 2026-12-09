@@ -43,22 +43,22 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#09090b] text-[#f6f4ef]">
+    <div className="flex min-h-screen flex-col bg-[#050711] text-[#f8f5ee]">
       <StoryProgress />
       <Navbar />
       <main className="flex-1 py-12 sm:py-20">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 font-mono-label text-xs font-bold tracking-wider text-zinc-400 uppercase transition-colors hover:text-[#dc2626]"
+            className="inline-flex items-center gap-2 font-mono-label text-xs font-bold tracking-wider text-slate-400 uppercase transition-colors hover:text-[#e5b94c]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            BACK TO THE FOUR VENTURES
+            BACK TO THE FOUR REALMS
           </Link>
 
           <div className="mt-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white p-1.5 shadow-md">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#e5b94c]/30 bg-white p-1.5 shadow-md">
                 <Image
                   src={project.logo}
                   alt={`${project.name} logo`}
@@ -68,10 +68,10 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 />
               </div>
               <div>
-                <p className="font-mono-label text-xs font-bold tracking-[0.2em] text-[#dc2626] uppercase">
-                  {project.chapterLabel} · {project.category}
+                <p className="font-mono-label text-xs font-bold tracking-[0.2em] text-[#38bdf8] uppercase">
+                  REALM {project.number} · {project.category}
                 </p>
-                <h1 className="font-display mt-1 text-4xl tracking-tight text-[#f6f4ef] uppercase sm:text-6xl">
+                <h1 className="font-display mt-1 text-4xl tracking-tight text-[#f8f5ee] uppercase sm:text-6xl">
                   {project.name}
                 </h1>
               </div>
@@ -81,35 +81,35 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               href={project.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-md bg-[#dc2626] px-5 py-3 font-mono-label text-xs font-bold tracking-widest text-white uppercase shadow-sm transition-colors hover:bg-[#b91c1c]"
+              className="inline-flex w-fit items-center gap-2 rounded-md bg-[#e5b94c] px-5 py-3 font-mono-label text-xs font-bold tracking-widest text-[#050711] uppercase shadow-sm transition-colors hover:bg-[#facc15]"
             >
               VISIT {project.displayUrl}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
-          <p className="font-editorial mt-7 text-2xl italic leading-snug text-zinc-200 sm:text-3xl">
+          <p className="font-editorial mt-7 text-2xl italic leading-snug text-slate-200 sm:text-3xl">
             {project.storyNarrative}
           </p>
 
-          <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
             {project.fullOverview}
           </p>
 
           {project.brandNote && (
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#dc2626]/35 bg-[#dc2626]/10 p-4 text-sm text-red-200">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#dc2626]" aria-hidden="true" />
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#e5b94c]/35 bg-[#e5b94c]/10 p-4 text-sm text-[#fde68a]">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#e5b94c]" aria-hidden="true" />
               <p>{project.brandNote}</p>
             </div>
           )}
 
           {/* Live Website Screenshot */}
-          <div className="mt-10 overflow-hidden rounded-2xl border border-white/15 bg-[#111114] shadow-2xl">
-            <div className="flex items-center gap-2 border-b border-white/10 bg-[#18181b] px-4 py-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#dc2626]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-              <span className="ml-2 font-mono-label text-[11px] text-zinc-400">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#e5b94c]/25 bg-[#0b1022] shadow-2xl">
+            <div className="flex items-center gap-2 border-b border-white/10 bg-[#090d1a] px-4 py-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#e5b94c]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#e11d48]" />
+              <span className="ml-2 font-mono-label text-[11px] text-slate-400">
                 {project.website}
               </span>
             </div>
@@ -127,20 +127,20 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
           {/* Platform Context vs Personal Contribution */}
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-[#111114] p-6">
-              <p className="font-mono-label text-[11px] font-bold tracking-widest text-zinc-400 uppercase">
+            <div className="rounded-2xl border border-white/10 bg-[#0b1022] p-6">
+              <p className="font-mono-label text-[11px] font-bold tracking-widest text-slate-400 uppercase">
                 PLATFORM &amp; BUSINESS CONTEXT
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">
                 {project.platformContext}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#dc2626]/40 bg-[#111114] p-6">
-              <p className="font-mono-label text-[11px] font-bold tracking-widest text-[#dc2626] uppercase">
+            <div className="rounded-2xl border border-[#e5b94c]/40 bg-[#0b1022] p-6">
+              <p className="font-mono-label text-[11px] font-bold tracking-widest text-[#e5b94c] uppercase">
                 MY VERIFIED CONTRIBUTION
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#f6f4ef]">
+              <p className="mt-3 text-sm leading-relaxed text-[#f8f5ee]">
                 {project.personalContributionNote}
               </p>
             </div>
@@ -148,18 +148,18 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
           {/* Involvement & Technologies */}
           <div className="mt-8 grid gap-6 md:grid-cols-12">
-            <div className="rounded-2xl border border-white/10 bg-[#111114] p-6 md:col-span-7">
-              <h2 className="font-display text-2xl text-[#f6f4ef] uppercase">
+            <div className="rounded-2xl border border-white/10 bg-[#0b1022] p-6 md:col-span-7">
+              <h2 className="font-display text-2xl text-[#f8f5ee] uppercase">
                 SCOPE OF INVOLVEMENT
               </h2>
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                 {project.involvement.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-sm text-zinc-300"
+                    className="flex items-start gap-2 text-sm text-slate-300"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#dc2626]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#e5b94c]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -168,15 +168,15 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#111114] p-6 md:col-span-5">
-              <h2 className="font-display text-2xl text-[#f6f4ef] uppercase">
+            <div className="rounded-2xl border border-white/10 bg-[#0b1022] p-6 md:col-span-5">
+              <h2 className="font-display text-2xl text-[#f8f5ee] uppercase">
                 TECHNOLOGIES &amp; TOOLS
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 font-mono-label text-xs font-semibold text-[#f6f4ef]"
+                    className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 font-mono-label text-xs font-semibold text-[#f8f5ee]"
                   >
                     {tech}
                   </span>
@@ -186,20 +186,20 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           </div>
 
           {/* Execution Highlights */}
-          <div className="mt-8 rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-8">
-            <h2 className="font-display text-2xl text-[#f6f4ef] uppercase">
+          <div className="mt-8 rounded-2xl border border-white/10 bg-[#0b1022] p-6 sm:p-8">
+            <h2 className="font-display text-2xl text-[#f8f5ee] uppercase">
               EXECUTION HIGHLIGHTS
             </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {project.highlights.map((hl) => (
                 <div
                   key={hl.label}
-                  className="rounded-xl border border-white/10 bg-[#09090b] p-5"
+                  className="rounded-xl border border-white/10 bg-[#050711] p-5"
                 >
-                  <h3 className="text-sm font-bold text-[#f6f4ef] uppercase">
+                  <h3 className="text-sm font-bold text-[#e5b94c] uppercase">
                     {hl.label}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
                     {hl.detail}
                   </p>
                 </div>
@@ -211,7 +211,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
           <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
             <Link
               href={`/projects/${prevProject.slug}`}
-              className="inline-flex items-center gap-2 font-mono-label text-xs font-bold tracking-wider text-zinc-300 uppercase hover:text-[#dc2626]"
+              className="inline-flex items-center gap-2 font-mono-label text-xs font-bold tracking-wider text-slate-300 uppercase hover:text-[#e5b94c]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               PREV: {prevProject.name}
@@ -219,7 +219,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="inline-flex items-center gap-2 font-mono-label text-xs font-bold tracking-wider text-zinc-300 uppercase hover:text-[#dc2626]"
+              className="inline-flex items-center gap-2 font-mono-label text-xs font-bold tracking-wider text-slate-300 uppercase hover:text-[#e5b94c]"
             >
               NEXT: {nextProject.name}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

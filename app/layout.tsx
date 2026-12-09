@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: `%s | ${PERSONAL_BRAND.name}`,
   },
   description:
-    "Autobiography & interactive book portfolio of Charan Teja Kolli — Full-Stack AI Engineer showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
+    "Cosmic architectural portfolio of Charan Teja Kolli — Full-Stack AI Engineer showcasing Genemax IT Solutions, GSIGN, PaperPuff, and Property Studio.",
   keywords: [
     "Charan Teja Kolli",
     "Full-Stack AI Engineer",
@@ -99,7 +99,7 @@ export default function RootLayout({
       lang="en"
       className={`${anton.variable} ${cormorant.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#09080b] text-[#f7f2e7] selection:bg-[#d4af37] selection:text-[#09080b]">
+      <body className="min-h-screen bg-[#050711] text-[#f8f5ee] selection:bg-[#e5b94c] selection:text-[#050711]">
         {children}
       </body>
     </html>

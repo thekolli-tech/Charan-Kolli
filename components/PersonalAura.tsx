@@ -5,9 +5,9 @@ import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-moti
 import { SPRING_CONFIG } from "@/lib/motion";
 
 /**
- * DIVINE PERSONAL AURA SYSTEM
- * Luminous golden-sandalwood & vermilion atmospheric aureole following the
- * reader's pointer across desktop, with a serene static halo on touch/reduced-motion.
+ * NEELAMEGHA & PITAMBARA COSMIC AURA
+ * Deep celestial sapphire-cyan & Pitambara gold atmospheric aura following the
+ * pointer across desktop, with a serene static Vaikuntha halo on touch devices.
  */
 export default function PersonalAura() {
   const prefersReduced = useReducedMotion();
@@ -39,8 +39,8 @@ export default function PersonalAura() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
       >
-        <div className="absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#d4af37]/[0.08] blur-[120px]" />
-        <div className="absolute bottom-1/4 left-1/4 h-80 w-80 rounded-full bg-[#b91c1c]/[0.07] blur-[120px]" />
+        <div className="absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-[#38bdf8]/[0.08] blur-[120px]" />
+        <div className="absolute bottom-1/4 left-1/4 h-80 w-80 rounded-full bg-[#e5b94c]/[0.08] blur-[120px]" />
       </div>
     );
   }
@@ -57,7 +57,7 @@ export default function PersonalAura() {
           translateX: "-50%",
           translateY: "-50%",
         }}
-        className="h-[540px] w-[540px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.13)_0%,rgba(185,28,28,0.08)_38%,transparent_72%)]"
+        className="h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(229,185,76,0.14)_0%,rgba(56,189,248,0.09)_36%,transparent_72%)]"
       />
     </div>
   );
