@@ -425,4 +425,13 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       "Built role-based onboarding flows for Buyers, Developers, and Realtors with WhatsApp integration and data-masked, spam-free discovery.",
     ],
   },
+  {
+    role: "Social Media Manager",
+    organization: "Mogili Media House (Hyderabad)",
+    scope: "Digital Marketing & Social Media Management",
+    highlights: [
+      "Managed social media presence and content execution at Mogili Media House, a digital marketing company in Hyderabad.",
+      "Supported client digital marketing campaigns, brand communication, and audience engagement.",
+    ],
+  },
 ];
