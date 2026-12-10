@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { PERSONAL_BRAND } from "@/data/portfolio";
 
@@ -56,11 +57,18 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`relative py-1 text-sm font-medium transition-colors ${
                   isActive ? "text-white" : "text-zinc-400 hover:text-white"
                 }`}
               >
                 {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-emerald-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute right-0 -bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-emerald-400 to-teal-400"
+                  />
+                )}
               </Link>
             );
           })}

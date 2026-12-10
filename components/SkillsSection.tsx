@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { SKILL_CATEGORIES } from "@/data/portfolio";
+import SpotlightCard from "./SpotlightCard";
 
 const ORBITAL_NODES = [
   "React",
@@ -51,22 +52,23 @@ export default function SkillsSection() {
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
                   viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  className="rounded-2xl border border-white/10 bg-[#111113]/90 p-6"
                 >
-                  <h3 className="text-base font-semibold text-white">
-                    {category.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-zinc-400">{category.subtitle}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {category.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono-label text-xs font-medium text-zinc-200"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+                  <SpotlightCard className="h-full rounded-2xl border border-white/10 bg-[#111113]/90 p-6">
+                    <h3 className="text-base font-semibold text-white">
+                      {category.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-zinc-400">{category.subtitle}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {category.items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono-label text-xs font-medium text-zinc-200"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightCard>
                 </motion.div>
               ))}
             </div>
