@@ -1,53 +1,115 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { SKILL_CATEGORIES } from "@/data/portfolio";
 
+const ORBITAL_NODES = [
+  "React",
+  "TypeScript",
+  "Node.js",
+  "NestJS",
+  "PostgreSQL",
+  "AI Workflows",
+  "Meta Ads",
+  "Product Strategy",
+];
+
 export default function SkillsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Scroll-driven orbital dial rotation (-270deg across section scroll)
+  const dialRotate = useTransform(scrollYProgress, [0, 1], [0, -270]);
 
   return (
     <section
+      ref={sectionRef}
       id="skills"
-      className="border-b border-white/10 bg-[#09090b] py-20 sm:py-24"
+      className="relative z-10 border-b border-white/10 bg-[#09090b]/80 py-20 backdrop-blur-xs sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
-            Skills &amp; Technologies
-          </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Technical &amp; strategic capabilities
-          </h2>
-        </div>
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
+              Skills &amp; Technologies
+            </p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Technical &amp; strategic capabilities
+            </h2>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {SKILL_CATEGORIES.map((category, idx) => (
-            <motion.div
-              key={category.id}
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="rounded-2xl border border-white/10 bg-[#111113] p-6 sm:p-7"
-            >
-              <h3 className="text-lg font-semibold text-white">
-                {category.title}
-              </h3>
-              <p className="mt-1 text-sm text-zinc-400">{category.subtitle}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {category.items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono-label text-xs font-medium text-zinc-200"
-                  >
-                    {skill}
-                  </span>
-                ))}
+            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              {SKILL_CATEGORIES.map((category, idx) => (
+                <motion.div
+                  key={category.id}
+                  initial={prefersReduced ? false : { opacity: 0, scale: 0.92, y: 18 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: idx * 0.06 }}
+                  className="rounded-2xl border border-white/10 bg-[#111113]/90 p-6"
+                >
+                  <h3 className="text-base font-semibold text-white">
+                    {category.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-zinc-400">{category.subtitle}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {category.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono-label text-xs font-medium text-zinc-200"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Scroll-Driven 8-Node Orbital Dial */}
+          <div className="flex justify-center lg:col-span-4">
+            <div className="relative flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72">
+              <motion.div
+                style={prefersReduced ? undefined : { rotate: dialRotate }}
+                className="relative h-full w-full rounded-full border border-blue-500/25"
+              >
+                <div className="absolute inset-6 rounded-full border border-dashed border-indigo-400/25" />
+                {ORBITAL_NODES.map((node, i) => {
+                  const angle = (i / ORBITAL_NODES.length) * Math.PI * 2;
+                  const r = 46; // percentage radius
+                  const left = `${50 + r * Math.cos(angle)}%`;
+                  const top = `${50 + r * Math.sin(angle)}%`;
+                  return (
+                    <div
+                      key={node}
+                      style={{ left, top }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2"
+                    >
+                      <span className="block h-2.5 w-2.5 rounded-full bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.85)]" />
+                    </div>
+                  );
+                })}
+              </motion.div>
+
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span className="font-mono-label text-[10px] font-semibold tracking-widest text-blue-400 uppercase">
+                  8-NODE CORE
+                </span>
+                <span className="mt-1 text-sm font-bold text-white">
+                  Full-Stack &amp; AI
+                </span>
+                <span className="mt-0.5 text-xs text-zinc-400">
+                  + Digital Growth
+                </span>
               </div>
-            </motion.div>
-          ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

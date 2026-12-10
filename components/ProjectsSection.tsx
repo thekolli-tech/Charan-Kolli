@@ -13,7 +13,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-white/10 bg-[#111113] py-20 sm:py-24"
+      className="relative z-10 border-b border-white/10 bg-[#111113]/75 py-20 backdrop-blur-xs sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -35,11 +35,15 @@ export default function ProjectsSection() {
           {PROJECTS.map((project, idx) => (
             <motion.article
               key={project.id}
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={
+                prefersReduced
+                  ? false
+                  : { opacity: 0, scale: 0.88, y: 24, filter: "blur(6px)" }
+              }
+              whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#09090b] transition-colors hover:border-white/25"
+              transition={{ duration: 0.55, delay: idx * 0.07 }}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#09090b]/90 backdrop-blur-md transition-colors hover:border-blue-500/40"
             >
               <Link
                 href={`/projects/${project.slug}`}

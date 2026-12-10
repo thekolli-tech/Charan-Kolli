@@ -45,7 +45,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-[#111113] py-20 sm:py-24"
+      className="relative z-10 bg-[#111113]/80 py-20 backdrop-blur-xs sm:py-24"
     >
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div className="text-center">

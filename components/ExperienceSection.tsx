@@ -10,7 +10,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-b border-white/10 bg-[#09090b] py-20 sm:py-24"
+      className="relative z-10 border-b border-white/10 bg-[#09090b]/75 py-20 backdrop-blur-xs sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
