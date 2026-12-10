@@ -14,7 +14,7 @@ export default function ExperienceSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
+          <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
             Experience
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -35,7 +35,7 @@ export default function ExperienceSection() {
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                 <div>
                   <h3 className="text-lg font-bold text-white">{item.role}</h3>
-                  <p className="mt-0.5 text-sm font-medium text-blue-400">
+                  <p className="mt-0.5 text-sm font-medium text-emerald-400">
                     {item.organization}
                   </p>
                 </div>
@@ -48,7 +48,7 @@ export default function ExperienceSection() {
                 {item.highlights.map((hl) => (
                   <li key={hl} className="flex items-start gap-2.5">
                     <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
                       aria-hidden="true"
                     />
                     <span>{hl}</span>

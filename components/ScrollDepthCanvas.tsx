@@ -132,10 +132,10 @@ export default function ScrollDepthCanvas() {
 
         const colorRgb =
           p.hue === "indigo"
-            ? "129, 140, 248"
+            ? "20, 184, 166"
             : p.hue === "white"
             ? "226, 232, 240"
-            : "59, 130, 246";
+            : "16, 185, 129";
 
         // Velocity-based radial motion streak
         if (Math.abs(progressDelta) > 0.0005) {
@@ -168,7 +168,7 @@ export default function ScrollDepthCanvas() {
             ctx.beginPath();
             ctx.moveTo(projected[i].sx, projected[i].sy);
             ctx.lineTo(projected[j].sx, projected[j].sy);
-            ctx.strokeStyle = `rgba(96, 165, 250, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(52, 211, 153, ${lineAlpha})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }
@@ -215,7 +215,7 @@ export default function ScrollDepthCanvas() {
           ctx.beginPath();
           ctx.moveTo(prevPoint.x, prevPoint.y);
           ctx.lineTo(px, py);
-          ctx.strokeStyle = `rgba(99, 102, 241, ${nodeAlpha})`;
+          ctx.strokeStyle = `rgba(20, 184, 166, ${nodeAlpha})`;
           ctx.lineWidth = 1.1;
           ctx.stroke();
         }
@@ -223,7 +223,7 @@ export default function ScrollDepthCanvas() {
         if (i % 3 === 0) {
           ctx.beginPath();
           ctx.arc(px, py, Math.max(1, 2.1 * pScale), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha * 1.35})`;
+          ctx.fillStyle = `rgba(16, 185, 129, ${nodeAlpha * 1.35})`;
           ctx.fill();
         }
 

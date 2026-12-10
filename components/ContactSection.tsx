@@ -49,7 +49,7 @@ export default function ContactSection() {
     >
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div className="text-center">
-          <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
+          <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
             Contact
           </p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -87,7 +87,7 @@ export default function ContactSection() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Charan Teja"
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#111113] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-white/15 bg-[#111113] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
@@ -106,7 +106,7 @@ export default function ContactSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#111113] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-white/15 bg-[#111113] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
           </div>
@@ -155,7 +155,7 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               {status === "submitting" ? "Sending..." : "Send Message"}

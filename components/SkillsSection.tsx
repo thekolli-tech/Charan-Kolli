@@ -36,7 +36,7 @@ export default function SkillsSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
+            <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
               Skills &amp; Technologies
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -77,9 +77,9 @@ export default function SkillsSection() {
             <div className="relative flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72">
               <motion.div
                 style={prefersReduced ? undefined : { rotate: dialRotate }}
-                className="relative h-full w-full rounded-full border border-blue-500/25"
+                className="relative h-full w-full rounded-full border border-emerald-500/25"
               >
-                <div className="absolute inset-6 rounded-full border border-dashed border-indigo-400/25" />
+                <div className="absolute inset-6 rounded-full border border-dashed border-teal-400/25" />
                 {ORBITAL_NODES.map((node, i) => {
                   const angle = (i / ORBITAL_NODES.length) * Math.PI * 2;
                   const r = 46; // percentage radius
@@ -91,14 +91,14 @@ export default function SkillsSection() {
                       style={{ left, top }}
                       className="absolute -translate-x-1/2 -translate-y-1/2"
                     >
-                      <span className="block h-2.5 w-2.5 rounded-full bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.85)]" />
+                      <span className="block h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.85)]" />
                     </div>
                   );
                 })}
               </motion.div>
 
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="font-mono-label text-[10px] font-semibold tracking-widest text-blue-400 uppercase">
+                <span className="font-mono-label text-[10px] font-semibold tracking-widest text-emerald-400 uppercase">
                   8-NODE CORE
                 </span>
                 <span className="mt-1 text-sm font-bold text-white">

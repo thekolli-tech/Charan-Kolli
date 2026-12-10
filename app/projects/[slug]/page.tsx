@@ -68,7 +68,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 />
               </div>
               <div>
-                <p className="font-mono-label text-xs font-semibold text-blue-400">
+                <p className="font-mono-label text-xs font-semibold text-emerald-400">
                   {project.category}
                 </p>
                 <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -81,7 +81,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               href={project.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+              className="inline-flex w-fit items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-500"
             >
               Visit {project.displayUrl}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -132,8 +132,8 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-blue-500/30 bg-[#111113] p-6">
-              <p className="font-mono-label text-xs font-semibold text-blue-400 uppercase">
+            <div className="rounded-2xl border border-emerald-500/30 bg-[#111113] p-6">
+              <p className="font-mono-label text-xs font-semibold text-emerald-400 uppercase">
                 My Verified Contribution
               </p>
               <p className="mt-3 text-sm leading-relaxed text-zinc-200">
@@ -155,7 +155,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                     className="flex items-start gap-2 text-sm text-zinc-300"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
                       aria-hidden="true"
                     />
                     <span>{item}</span>

@@ -40,7 +40,7 @@ export default function Hero() {
               : { scale: haloScale, opacity: haloOpacity }
           }
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-500/20 bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_70%)]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-500/20 bg-[radial-gradient(circle,rgba(16,185,129,0.12)_0%,transparent_70%)]"
         />
 
         <motion.div
@@ -61,7 +61,7 @@ export default function Hero() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-7"
           >
-            <span className="inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 font-mono-label text-xs font-medium text-blue-400">
+            <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 font-mono-label text-xs font-medium text-emerald-400">
               {PERSONAL_BRAND.positioning}
             </span>
 
@@ -78,7 +78,7 @@ export default function Hero() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] transition-colors hover:bg-blue-500"
+                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(16,185,129,0.45)] transition-colors hover:bg-emerald-500"
               >
                 View Projects
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -18,7 +18,7 @@ export default function ProjectsSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
+            <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
               Selected Work
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -43,7 +43,7 @@ export default function ProjectsSection() {
               whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.55, delay: idx * 0.07 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#09090b]/90 backdrop-blur-md transition-colors hover:border-blue-500/40"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#09090b]/90 backdrop-blur-md transition-colors hover:border-emerald-500/40"
             >
               <Link
                 href={`/projects/${project.slug}`}
@@ -73,7 +73,7 @@ export default function ProjectsSection() {
                     <h3 className="text-lg font-bold text-white">
                       {project.name}
                     </h3>
-                    <p className="font-mono-label text-[11px] text-blue-400">
+                    <p className="font-mono-label text-[11px] text-emerald-400">
                       {project.category}
                     </p>
                   </div>
@@ -124,7 +124,7 @@ export default function ProjectsSection() {
                 <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors hover:text-blue-400"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors hover:text-emerald-400"
                   >
                     <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                     Case Study
@@ -134,7 +134,7 @@ export default function ProjectsSection() {
                     href={project.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-600"
+                    className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-600"
                   >
                     Visit Website
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -21,7 +21,7 @@ export default function AboutSection() {
           className="grid gap-12 lg:grid-cols-12"
         >
           <div className="lg:col-span-7">
-            <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
+            <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
               About Me
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">

@@ -10,7 +10,7 @@ export default function NotFound() {
       <Navbar />
       <main className="bg-subtle-grid flex flex-1 items-center justify-center px-5 py-24 text-center">
         <div className="max-w-md">
-          <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
+          <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
             Error 404
           </p>
           <h1 className="mt-3 text-6xl font-bold text-white sm:text-7xl">
@@ -22,7 +22,7 @@ export default function NotFound() {
           </p>
           <Link
             href="/"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-500"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Home

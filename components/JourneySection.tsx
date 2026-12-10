@@ -26,7 +26,7 @@ export default function JourneySection() {
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono-label text-xs font-semibold tracking-wider text-blue-400 uppercase">
+              <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
                 Professional Journey
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -50,7 +50,7 @@ export default function JourneySection() {
                 key={step.phase}
                 className="w-[460px] shrink-0 rounded-2xl border border-white/10 bg-[#09090b]/90 p-8 backdrop-blur-md"
               >
-                <span className="font-mono-label text-xs font-semibold text-blue-400">
+                <span className="font-mono-label text-xs font-semibold text-emerald-400">
                   0{idx + 1}
                 </span>
                 <h3 className="mt-3 text-xl font-semibold text-white">
