@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     template: `%s | ${PERSONAL_BRAND.name}`,
   },
   description:
-    "Personal portfolio of Charan Teja Kolli — Full-Stack AI Engineer building digital products, SaaS platforms, AI workflows, and growth systems.",
+    "Personal portfolio of Charan Teja Kolli — Full-Stack AI Engineer & Digital Marketer building digital products, SaaS platforms, AI workflows, and growth systems.",
   keywords: [
     "Charan Teja Kolli",
-    "Full-Stack AI Engineer",
+    "Full-Stack AI Engineer & Digital Marketer",
     "Software Development",
     "AI Integration",
     "SaaS Product Development",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     siteName: PERSONAL_BRAND.name,
     title: `${PERSONAL_BRAND.name} — ${PERSONAL_BRAND.positioning}`,
     description:
-      "Full-Stack AI Engineer building digital products, SaaS platforms, AI workflows, and growth systems.",
+      "Full-Stack AI Engineer & Digital Marketer building digital products, SaaS platforms, AI workflows, and growth systems.",
     images: [
       {
         url: "/projects/gsign-screenshot.png",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${PERSONAL_BRAND.name} — ${PERSONAL_BRAND.positioning}`,
     description:
-      "Full-Stack AI Engineer building digital products, SaaS platforms, and growth systems.",
+      "Full-Stack AI Engineer & Digital Marketer building digital products, SaaS platforms, and growth systems.",
     images: ["/projects/gsign-screenshot.png"],
   },
   robots: {
