@@ -35,7 +35,7 @@ export default function ScrollDepthCanvas() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const PARTICLE_COUNT = 140;
+    const PARTICLE_COUNT = 180;
     const MAX_Z = 1600;
     const particles: Particle3D[] = Array.from({ length: PARTICLE_COUNT }, (_, i) => {
       const z = Math.random() * MAX_Z + 80;
@@ -104,9 +104,10 @@ export default function ScrollDepthCanvas() {
 
       ctx.clearRect(0, 0, width, height);
 
-      const cx = width * 0.5 + smoothMouseX * 45;
-      const cy = height * 0.5 + smoothMouseY * 35;
-      const zTravel = progressDelta * 3200 + 0.55;
+      const cx = width * 0.5 + smoothMouseX * 70;
+      const cy = height * 0.5 + smoothMouseY * 50;
+      const scrollVelocity = Math.abs(progressDelta);
+      const zTravel = progressDelta * 5200 + 0.85;
 
       // 1. 3D Perspective Particle Fly-Through & Constellation Lines
       const projected: { sx: number; sy: number; scale: number; alpha: number }[] = [];
@@ -136,23 +137,33 @@ export default function ScrollDepthCanvas() {
 
         if (sx < -60 || sx > width + 60 || sy < -60 || sy > height + 60) continue;
 
-        const alpha = Math.min(1, (1 - p.z / MAX_Z) * 0.9);
-        const radius = Math.max(0.8, scale * 1.65);
+        const alpha = Math.min(1, (1 - p.z / MAX_Z) * 1.1);
+        const radius = Math.max(0.9, scale * 1.9);
 
         const colorRgb = isDark
           ? p.hue === "indigo"
             ? "20, 184, 166"
             : p.hue === "white"
             ? "226, 232, 240"
-            : "16, 185, 129"
+            : "52, 211, 153"
           : p.hue === "indigo"
           ? "13, 148, 136"
           : p.hue === "white"
           ? "100, 116, 139"
           : "5, 150, 105";
 
-        // Velocity-based radial motion streak
-        if (Math.abs(progressDelta) > 0.0005) {
+        // Hyperspace warp streak proportional to scroll velocity
+        if (scrollVelocity > 0.00025) {
+          const streakScale = Math.min(3.2, 1 + scrollVelocity * 280);
+          const tailX = cx + p.x * (scale / streakScale);
+          const tailY = cy + p.y * (scale / streakScale);
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(sx, sy);
+          ctx.strokeStyle = `rgba(${colorRgb}, ${Math.min(0.85, alpha * 0.75)})`;
+          ctx.lineWidth = Math.max(1, radius * 0.9);
+          ctx.stroke();
+        } else if (Math.abs(progressDelta) > 0.0001) {
           ctx.beginPath();
           ctx.moveTo(psx, psy);
           ctx.lineTo(sx, sy);
@@ -161,9 +172,17 @@ export default function ScrollDepthCanvas() {
           ctx.stroke();
         }
 
+        // Glow halo for close particles
+        if (scale > 1.2) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, radius * 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${colorRgb}, ${alpha * 0.14})`;
+          ctx.fill();
+        }
+
         ctx.beginPath();
         ctx.arc(sx, sy, radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${colorRgb}, ${alpha * 0.85})`;
+        ctx.fillStyle = `rgba(${colorRgb}, ${alpha * 0.95})`;
         ctx.fill();
 
         if (projected.length < 75) {
@@ -191,13 +210,13 @@ export default function ScrollDepthCanvas() {
         }
       }
 
-      // 2. 3D-Projected Morphing Torus-Helix Lattice
-      const latticeCount = 96;
-      const twist = 3 + Math.floor(smoothProgress * 4);
-      const majorR = Math.min(width, height) * (0.24 + smoothProgress * 0.08);
-      const minorR = majorR * 0.34;
-      const rotY = time * 0.45 + smoothProgress * Math.PI * 2 + smoothMouseX * 0.4;
-      const rotX = 0.55 + smoothMouseY * 0.35;
+      // 2. Dual-Strand 3D-Projected Morphing Torus-Helix Lattice
+      const latticeCount = 120;
+      const twist = 3 + Math.floor(smoothProgress * 5);
+      const majorR = Math.min(width, height) * (0.26 + smoothProgress * 0.1);
+      const minorR = majorR * 0.36;
+      const rotY = time * 0.55 + smoothProgress * Math.PI * 2.5 + smoothMouseX * 0.55;
+      const rotX = 0.55 + smoothMouseY * 0.45;
 
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
@@ -205,12 +224,12 @@ export default function ScrollDepthCanvas() {
       const sinX = Math.sin(rotX);
 
       let prevPoint: { x: number; y: number; alpha: number } | null = null;
-      const latticeCenterX = width * (0.72 - smoothProgress * 0.22);
+      const latticeCenterX = width * (0.72 - smoothProgress * 0.24);
       const latticeCenterY = height * 0.5;
 
       for (let i = 0; i <= latticeCount; i++) {
         const u = (i / latticeCount) * Math.PI * 2;
-        const v = u * twist + time * 1.2;
+        const v = u * twist + time * 1.4;
 
         const lx = (majorR + minorR * Math.cos(v)) * Math.cos(u);
         const ly = (majorR + minorR * Math.cos(v)) * Math.sin(u);
@@ -225,7 +244,7 @@ export default function ScrollDepthCanvas() {
         const pScale = 650 / (650 + z2);
         const px = latticeCenterX + x1 * pScale;
         const py = latticeCenterY + y2 * pScale;
-        const nodeAlpha = Math.max(0.06, Math.min(0.45, pScale * 0.32));
+        const nodeAlpha = Math.max(0.12, Math.min(0.65, pScale * 0.44));
 
         if (prevPoint) {
           ctx.beginPath();
@@ -233,21 +252,33 @@ export default function ScrollDepthCanvas() {
           ctx.lineTo(px, py);
           ctx.strokeStyle = isDark
             ? `rgba(20, 184, 166, ${nodeAlpha})`
-            : `rgba(13, 148, 136, ${nodeAlpha * 1.2})`;
-          ctx.lineWidth = 1.1;
+            : `rgba(13, 148, 136, ${nodeAlpha * 1.15})`;
+          ctx.lineWidth = 1.4;
           ctx.stroke();
         }
 
         if (i % 3 === 0) {
           ctx.beginPath();
-          ctx.arc(px, py, Math.max(1, 2.1 * pScale), 0, Math.PI * 2);
+          ctx.arc(px, py, Math.max(1.2, 2.5 * pScale), 0, Math.PI * 2);
           ctx.fillStyle = isDark
-            ? `rgba(16, 185, 129, ${nodeAlpha * 1.35})`
-            : `rgba(5, 150, 105, ${nodeAlpha * 1.4})`;
+            ? `rgba(52, 211, 153, ${Math.min(0.9, nodeAlpha * 1.5)})`
+            : `rgba(5, 150, 105, ${Math.min(0.85, nodeAlpha * 1.4)})`;
           ctx.fill();
         }
 
         prevPoint = { x: px, y: py, alpha: nodeAlpha };
+      }
+
+      // 3. Scroll-reactive warp ring pulse when scrolling
+      if (scrollVelocity > 0.0004) {
+        const ringRadius = Math.min(width, height) * (0.18 + ((time * 2) % 0.65));
+        ctx.beginPath();
+        ctx.arc(cx, cy, ringRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = isDark
+          ? `rgba(52, 211, 153, ${Math.min(0.35, scrollVelocity * 45)})`
+          : `rgba(5, 150, 105, ${Math.min(0.3, scrollVelocity * 40)})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
       }
     };
 
@@ -266,7 +297,7 @@ export default function ScrollDepthCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-90"
+      className="pointer-events-none fixed inset-0 z-0 opacity-100"
     />
   );
 }

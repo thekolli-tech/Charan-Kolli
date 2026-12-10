@@ -26,10 +26,10 @@ function TiltProjectCard({
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 220, damping: 24 });
-  const sy = useSpring(my, { stiffness: 220, damping: 24 });
-  const rotateX = useTransform(sy, [-0.5, 0.5], [3.5, -3.5]);
-  const rotateY = useTransform(sx, [-0.5, 0.5], [-3.5, 3.5]);
+  const sx = useSpring(mx, { stiffness: 220, damping: 22 });
+  const sy = useSpring(my, { stiffness: 220, damping: 22 });
+  const rotateX = useTransform(sy, [-0.5, 0.5], [6.5, -6.5]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-6.5, 6.5]);
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (prefersReduced || e.pointerType === "touch") return;
@@ -45,7 +45,7 @@ function TiltProjectCard({
   };
 
   return (
-    <div style={{ perspective: 1000 }}>
+    <div style={{ perspective: 1100 }}>
       <motion.article
         ref={cardRef}
         onPointerMove={handleMove}
@@ -54,13 +54,29 @@ function TiltProjectCard({
         initial={
           prefersReduced
             ? false
-            : { opacity: 0, scale: 0.88, y: 24, filter: "blur(6px)" }
+            : {
+                opacity: 0,
+                scale: 0.84,
+                rotateX: 14,
+                y: 36,
+                filter: "blur(8px)",
+              }
         }
-        whileInView={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+        whileInView={{
+          opacity: 1,
+          scale: 1,
+          rotateX: 0,
+          y: 0,
+          filter: "blur(0px)",
+        }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.55, delay: idx * 0.07 }}
+        transition={{
+          duration: 0.65,
+          delay: idx * 0.08,
+          ease: [0.16, 1, 0.3, 1],
+        }}
       >
-        <SpotlightCard className="flex h-full flex-col rounded-2xl border border-zinc-200 bg-white/95 shadow-xs backdrop-blur-md transition-colors hover:border-emerald-500/40 dark:border-white/10 dark:bg-[#09090b]/90 dark:shadow-none">
+        <SpotlightCard className="flex h-full flex-col rounded-2xl border border-zinc-200/90 bg-white/85 shadow-lg backdrop-blur-md transition-colors hover:border-emerald-500/50 dark:border-white/10 dark:bg-[#09090b]/85 dark:shadow-none">
           <Link
             href={`/projects/${project.slug}`}
             className="relative block aspect-[16/10] w-full overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-white/10 dark:bg-zinc-950"
@@ -70,7 +86,12 @@ function TiltProjectCard({
               alt={`${project.name} live website preview`}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.06]"
+            />
+            {/* Diagonal Glare Sweep on Hover */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-[150%]"
             />
           </Link>
 
@@ -86,7 +107,9 @@ function TiltProjectCard({
                 />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-zinc-900 dark:text-white">{project.name}</h3>
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+                  {project.name}
+                </h3>
                 <p className="font-mono-label text-[11px] text-emerald-600 dark:text-emerald-400">
                   {project.category}
                 </p>
@@ -165,7 +188,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative z-10 border-b border-zinc-200 bg-zinc-50/75 py-20 backdrop-blur-xs transition-colors duration-300 dark:border-white/10 dark:bg-[#111113]/75 sm:py-24"
+      className="relative z-10 border-b border-zinc-200/70 bg-zinc-50/30 py-20 transition-colors duration-300 dark:border-white/10 dark:bg-[#111113]/30 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
