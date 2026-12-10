@@ -45,17 +45,17 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 bg-[#111113]/80 py-20 backdrop-blur-xs sm:py-24"
+      className="relative z-10 bg-zinc-50/80 py-20 backdrop-blur-xs transition-colors duration-300 dark:bg-[#111113]/80 sm:py-24"
     >
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div className="text-center">
-          <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
+          <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
             Contact
           </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
             Get in touch
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm text-zinc-400 sm:text-base">
+          <p className="mx-auto mt-3 max-w-lg text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
             Have a product idea, engineering challenge, or collaboration in mind?
             Send a message below.
           </p>
@@ -67,14 +67,14 @@ export default function ContactSection() {
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.45 }}
           onSubmit={handleSubmit}
-          className="mt-10 rounded-2xl border border-white/10 bg-[#09090b] p-6 sm:p-8"
+          className="mt-10 rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs transition-colors dark:border-white/10 dark:bg-[#09090b] dark:shadow-none sm:p-8"
           noValidate
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-xs font-semibold text-zinc-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 Your Name
               </label>
@@ -87,14 +87,14 @@ export default function ContactSection() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Charan Teja"
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#111113] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-zinc-300 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none dark:border-white/15 dark:bg-[#111113] dark:text-white dark:placeholder:text-zinc-500"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-xs font-semibold text-zinc-300"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
               >
                 Your Email
               </label>
@@ -106,7 +106,7 @@ export default function ContactSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#111113] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-zinc-300 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none dark:border-white/15 dark:bg-[#111113] dark:text-white dark:placeholder:text-zinc-500"
               />
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function ContactSection() {
           <div className="mt-5">
             <label
               htmlFor="contact-message"
-              className="block text-xs font-semibold text-zinc-300"
+              className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
             >
               Message
             </label>
@@ -127,14 +127,14 @@ export default function ContactSection() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tell me about your project or inquiry..."
-              className="mt-2 w-full resize-y rounded-lg border border-white/15 bg-[#111113] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+              className="mt-2 w-full resize-y rounded-lg border border-zinc-300 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none dark:border-white/15 dark:bg-[#111113] dark:text-white dark:placeholder:text-zinc-500"
             />
           </div>
 
           {status === "success" && (
             <div
               role="status"
-              className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
+              className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300"
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{feedback}</span>
@@ -144,7 +144,7 @@ export default function ContactSection() {
           {status === "error" && (
             <div
               role="alert"
-              className="mt-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+              className="mt-4 flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
             >
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{feedback}</span>

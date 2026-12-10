@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { PERSONAL_BRAND } from "@/data/portfolio";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
   { id: "about", label: "About", href: "/#about" },
@@ -41,11 +42,11 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/85 backdrop-blur-md dark:border-white/10 dark:bg-[#09090b]/85">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <Link
           href="/"
-          className="text-base font-bold tracking-tight text-white transition-opacity hover:opacity-85"
+          className="text-base font-bold tracking-tight text-zinc-900 transition-opacity hover:opacity-85 dark:text-white"
         >
           {PERSONAL_BRAND.name}
         </Link>
@@ -58,7 +59,9 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={`relative py-1 text-sm font-medium transition-colors ${
-                  isActive ? "text-white" : "text-zinc-400 hover:text-white"
+                  isActive
+                    ? "text-zinc-900 dark:text-white"
+                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
                 }`}
               >
                 {item.label}
@@ -66,29 +69,33 @@ export default function Navbar() {
                   <motion.span
                     layoutId="nav-emerald-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute right-0 -bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-emerald-400 to-teal-400"
+                    className="absolute right-0 -bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 dark:from-emerald-400 dark:to-teal-400"
                   />
                 )}
               </Link>
             );
           })}
+          <ThemeToggle />
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-white md:hidden"
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-300 text-zinc-900 dark:border-white/15 dark:text-white"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="border-t border-white/10 bg-[#09090b] px-5 py-4 md:hidden"
+          className="border-t border-zinc-200 bg-white px-5 py-4 md:hidden dark:border-white/10 dark:bg-[#09090b]"
         >
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (
@@ -97,7 +104,9 @@ export default function Navbar() {
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={`py-1 text-sm font-medium ${
-                  activeId === item.id ? "text-white" : "text-zinc-400 hover:text-white"
+                  activeId === item.id
+                    ? "text-emerald-600 dark:text-white"
+                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
                 }`}
               >
                 {item.label}

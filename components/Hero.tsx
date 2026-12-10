@@ -29,7 +29,7 @@ export default function Hero() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative z-10 border-b border-white/10 bg-[#09090b]/70 lg:h-[145vh]"
+      className="relative z-10 border-b border-zinc-200 bg-[#fafafa]/70 dark:border-white/10 dark:bg-[#09090b]/70 lg:h-[145vh]"
     >
       <div className="relative flex min-h-[88vh] items-center overflow-hidden py-20 lg:sticky lg:top-0 lg:min-h-screen lg:py-0">
         {/* Z-Depth Halo Ring zooming past the lens */}
@@ -61,15 +61,15 @@ export default function Hero() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-7"
           >
-            <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 font-mono-label text-xs font-medium text-emerald-400">
+            <span className="inline-flex items-center rounded-full border border-emerald-600/30 bg-emerald-500/10 px-3.5 py-1 font-mono-label text-xs font-medium text-emerald-700 dark:border-emerald-500/30 dark:text-emerald-400">
               {PERSONAL_BRAND.positioning}
             </span>
 
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-zinc-900 sm:text-6xl lg:text-7xl dark:text-white">
               {PERSONAL_BRAND.name}
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
               Building digital products, scalable SaaS platforms, AI-assisted
               workflows, and growth systems—turning ideas into practical business
               solutions.
@@ -92,26 +92,26 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="lg:col-span-5"
           >
-            <div className="rounded-2xl border border-white/10 bg-[#111113]/85 p-6 backdrop-blur-md sm:p-8">
-              <p className="font-mono-label text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+            <div className="rounded-2xl border border-zinc-200 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8 dark:border-white/10 dark:bg-[#111113]/85 dark:shadow-none">
+              <p className="font-mono-label text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                 Core Engineering &amp; Product Stack
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {PERSONAL_BRAND.primaryStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono-label text-xs font-medium text-zinc-200"
+                    className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono-label text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <p className="font-mono-label text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+              <div className="mt-6 border-t border-zinc-200 pt-5 dark:border-white/10">
+                <p className="font-mono-label text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                   Focus Areas
                 </p>
-                <ul className="mt-3 space-y-2 text-sm text-zinc-300">
+                <ul className="mt-3 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
                   <li>• Full-Stack Web &amp; SaaS Architecture</li>
                   <li>• AI Integration &amp; Workflow Automation</li>
                   <li>• Digital Marketing, Meta Ads &amp; Brand Strategy</li>

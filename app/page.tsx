@@ -13,7 +13,7 @@ import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#09090b]">
+    <div className="relative flex min-h-screen flex-col bg-[#fafafa] transition-colors duration-300 dark:bg-[#09090b]">
       <ScrollDepthCanvas />
       <StoryProgress />
       <Navbar />

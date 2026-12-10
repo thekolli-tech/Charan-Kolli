@@ -81,9 +81,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen bg-[#09090b] text-[#fafafa] selection:bg-emerald-500 selection:text-[#09090b]">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-[#fafafa] text-zinc-900 selection:bg-emerald-500 selection:text-white dark:bg-[#09090b] dark:text-[#fafafa] dark:selection:text-[#09090b]">
         {children}
       </body>
     </html>

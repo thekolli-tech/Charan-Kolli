@@ -60,10 +60,10 @@ function TiltProjectCard({
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.55, delay: idx * 0.07 }}
       >
-        <SpotlightCard className="flex h-full flex-col rounded-2xl border border-white/10 bg-[#09090b]/90 backdrop-blur-md transition-colors hover:border-emerald-500/40">
+        <SpotlightCard className="flex h-full flex-col rounded-2xl border border-zinc-200 bg-white/95 shadow-xs backdrop-blur-md transition-colors hover:border-emerald-500/40 dark:border-white/10 dark:bg-[#09090b]/90 dark:shadow-none">
           <Link
             href={`/projects/${project.slug}`}
-            className="relative block aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-zinc-950"
+            className="relative block aspect-[16/10] w-full overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-white/10 dark:bg-zinc-950"
           >
             <Image
               src={project.screenshot}
@@ -76,7 +76,7 @@ function TiltProjectCard({
 
           <div className="flex flex-1 flex-col p-6 sm:p-7">
             <div className="flex items-center gap-3">
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white p-1">
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-white p-1 dark:border-white/10">
                 <Image
                   src={project.logo}
                   alt={`${project.name} logo`}
@@ -86,38 +86,38 @@ function TiltProjectCard({
                 />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">{project.name}</h3>
-                <p className="font-mono-label text-[11px] text-emerald-400">
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-white">{project.name}</h3>
+                <p className="font-mono-label text-[11px] text-emerald-600 dark:text-emerald-400">
                   {project.category}
                 </p>
               </div>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+            <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
               {project.shortDescription}
             </p>
 
             {project.brandNote && (
-              <p className="mt-3 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-200">
+              <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:border-amber-500/25 dark:text-amber-200">
                 {project.brandNote}
               </p>
             )}
 
             <div className="mt-5">
-              <p className="font-mono-label text-[10px] font-semibold tracking-wider text-zinc-400 uppercase">
+              <p className="font-mono-label text-[10px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                 Involvement
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {project.involvement.slice(0, 4).map((role) => (
                   <span
                     key={role}
-                    className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-zinc-300"
+                    className="rounded-md border border-zinc-200 bg-zinc-100 px-2.5 py-1 text-[11px] text-zinc-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300"
                   >
                     {role}
                   </span>
                 ))}
                 {project.involvement.length > 4 && (
-                  <span className="rounded-md border border-white/10 bg-white/[0.02] px-2.5 py-1 text-[11px] text-zinc-400">
+                  <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] text-zinc-500 dark:border-white/10 dark:bg-white/[0.02] dark:text-zinc-400">
                     +{project.involvement.length - 4} more
                   </span>
                 )}
@@ -135,10 +135,10 @@ function TiltProjectCard({
               ))}
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <div className="mt-6 flex items-center justify-between gap-3 border-t border-zinc-200 pt-4 dark:border-white/10">
               <Link
                 href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors hover:text-emerald-400"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 transition-colors hover:text-emerald-600 dark:text-white dark:hover:text-emerald-400"
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 Case Study
@@ -148,7 +148,7 @@ function TiltProjectCard({
                 href={project.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-600"
+                className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-600 dark:bg-white/10"
               >
                 Visit Website
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -165,19 +165,19 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative z-10 border-b border-white/10 bg-[#111113]/75 py-20 backdrop-blur-xs sm:py-24"
+      className="relative z-10 border-b border-zinc-200 bg-zinc-50/75 py-20 backdrop-blur-xs transition-colors duration-300 dark:border-white/10 dark:bg-[#111113]/75 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
+            <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
               Selected Work
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
               Featured Projects
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-zinc-400">
+          <p className="max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             Production platforms and digital initiatives spanning SaaS
             engineering, AI integration, e-commerce, and digital growth.
           </p>

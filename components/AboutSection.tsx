@@ -19,15 +19,15 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative z-10 border-b border-white/10 bg-[#09090b]/75 py-20 backdrop-blur-xs sm:py-24"
+      className="relative z-10 border-b border-zinc-200 bg-[#fafafa]/75 py-20 backdrop-blur-xs sm:py-24 dark:border-white/10 dark:bg-[#09090b]/75"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-400 uppercase">
+            <p className="font-mono-label text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
               About Me
             </p>
-            <h2 className="mt-2 flex flex-wrap gap-x-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-2 flex flex-wrap gap-x-2.5 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">
               {HEADING_WORDS.map((word, idx) => (
                 <span key={word} className="inline-block overflow-hidden">
                   <motion.span
@@ -47,7 +47,7 @@ export default function AboutSection() {
               ))}
             </h2>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-300">
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
               {PERSONAL_BRAND.introParagraphs.map((para, idx) => (
                 <motion.p
                   key={idx}
@@ -63,8 +63,8 @@ export default function AboutSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <SpotlightCard className="rounded-2xl border border-white/10 bg-[#111113]/90 p-6 backdrop-blur-md sm:p-7">
-              <p className="font-mono-label text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+            <SpotlightCard className="rounded-2xl border border-zinc-200 bg-white/90 p-6 shadow-xs backdrop-blur-md sm:p-7 dark:border-white/10 dark:bg-[#111113]/90 dark:shadow-none">
+              <p className="font-mono-label text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                 Professional Interests
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -80,7 +80,7 @@ export default function AboutSection() {
                       damping: 20,
                       delay: idx * 0.04,
                     }}
-                    className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-emerald-500/40"
+                    className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-emerald-500/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200"
                   >
                     {interest}
                   </motion.span>

@@ -79,6 +79,15 @@ export default function ScrollDepthCanvas() {
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("resize", onResize);
 
+    let isDark = document.documentElement.classList.contains("dark");
+    const themeObserver = new MutationObserver(() => {
+      isDark = document.documentElement.classList.contains("dark");
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
     let rafId = 0;
     let time = 0;
 
@@ -130,12 +139,17 @@ export default function ScrollDepthCanvas() {
         const alpha = Math.min(1, (1 - p.z / MAX_Z) * 0.9);
         const radius = Math.max(0.8, scale * 1.65);
 
-        const colorRgb =
-          p.hue === "indigo"
+        const colorRgb = isDark
+          ? p.hue === "indigo"
             ? "20, 184, 166"
             : p.hue === "white"
             ? "226, 232, 240"
-            : "16, 185, 129";
+            : "16, 185, 129"
+          : p.hue === "indigo"
+          ? "13, 148, 136"
+          : p.hue === "white"
+          ? "100, 116, 139"
+          : "5, 150, 105";
 
         // Velocity-based radial motion streak
         if (Math.abs(progressDelta) > 0.0005) {
@@ -168,7 +182,9 @@ export default function ScrollDepthCanvas() {
             ctx.beginPath();
             ctx.moveTo(projected[i].sx, projected[i].sy);
             ctx.lineTo(projected[j].sx, projected[j].sy);
-            ctx.strokeStyle = `rgba(52, 211, 153, ${lineAlpha})`;
+            ctx.strokeStyle = isDark
+              ? `rgba(52, 211, 153, ${lineAlpha})`
+              : `rgba(5, 150, 105, ${lineAlpha * 1.25})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }
@@ -215,7 +231,9 @@ export default function ScrollDepthCanvas() {
           ctx.beginPath();
           ctx.moveTo(prevPoint.x, prevPoint.y);
           ctx.lineTo(px, py);
-          ctx.strokeStyle = `rgba(20, 184, 166, ${nodeAlpha})`;
+          ctx.strokeStyle = isDark
+            ? `rgba(20, 184, 166, ${nodeAlpha})`
+            : `rgba(13, 148, 136, ${nodeAlpha * 1.2})`;
           ctx.lineWidth = 1.1;
           ctx.stroke();
         }
@@ -223,7 +241,9 @@ export default function ScrollDepthCanvas() {
         if (i % 3 === 0) {
           ctx.beginPath();
           ctx.arc(px, py, Math.max(1, 2.1 * pScale), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(16, 185, 129, ${nodeAlpha * 1.35})`;
+          ctx.fillStyle = isDark
+            ? `rgba(16, 185, 129, ${nodeAlpha * 1.35})`
+            : `rgba(5, 150, 105, ${nodeAlpha * 1.4})`;
           ctx.fill();
         }
 
@@ -235,6 +255,7 @@ export default function ScrollDepthCanvas() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      themeObserver.disconnect();
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
